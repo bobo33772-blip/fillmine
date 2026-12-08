@@ -1,4 +1,176 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ============ after onboarding: the photo-card design (E2, chosen 2026-11-30) ============
+   a solid darkroom ground instead of the mood photos, so the rolls' own photos carry the screen.
+   one card per roll; its cover is the roll's first photo, fogged; its lower edge is the film's edge.
+   a hidden cut is only its photo's colour. a developed roll is seen only by the people on it */
+.e2{--fg:#F2EBDD;--mut:#A99F8E;--line:rgba(242,235,221,.1);background:#16110B;color:var(--fg);font-family:var(--kr)}
+.e2 .sb{color:var(--fg);background:#16110B}
+.e2 .body{padding:0 0 24px}
+.e2 .lbl{color:var(--mut)}
+.cell.glow{background-size:auto}
+.eh{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:48px 20px 6px}
+.elogo{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:26px;line-height:1;letter-spacing:-.02em;font-variant-ligatures:none;font-feature-settings:'liga' 0}
+.eh-r{display:flex;align-items:center;margin-right:-10px}
+.ebtn{position:relative;flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--fg)}
+.ebtn .nd{position:absolute;top:10px;right:11px;width:7px;height:7px;border-radius:50%;background:#E7B877;box-shadow:0 0 0 2px #16110B}
+.eh2{margin:0;padding:16px 20px 10px;display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:500;letter-spacing:-.02em}
+.eh2 span{font-size:12px;font-weight:400;color:var(--mut)}
+.e-title{margin:10px 20px 0;font-size:26px;line-height:1.25;font-weight:500;letter-spacing:-.025em}
+.e-sub{margin:6px 20px 4px;font-size:12.5px;line-height:1.6;color:var(--mut)}
+.esrch{flex-shrink:0;display:flex;align-items:center;gap:10px;height:44px;margin:2px 20px 8px;padding:0 14px;border-radius:999px;background:rgba(242,235,221,.07);color:var(--mut)}
+.esrch input{flex:1;min-width:0;height:100%;padding:0;background:none;border:0;outline:none;color:var(--fg);font-family:var(--kr);font-size:14px}
+.esrch input::placeholder{color:var(--mut)}
+.app .esrch:focus-within{outline:2px solid #F2EBDD;outline-offset:2px}
+/* roll card */
+.ecard{position:relative;height:216px;margin:0 20px 14px;border-radius:10px;overflow:hidden;background:#120C07}
+.ec-hit{position:absolute;inset:0;width:100%;display:block}
+.ec-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);filter:blur(12px) sepia(.35) saturate(.8) contrast(.86) brightness(.9)}
+.ec-haze{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 42%,rgba(242,235,221,.16),rgba(242,235,221,.05) 75%)}
+.ec-none{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:50px;font-size:13px;color:#DCD3C4;background:#1A140E repeating-linear-gradient(135deg,rgba(242,235,221,.04) 0 2px,transparent 2px 7px)}
+.ec-dash{width:96px;height:62px;border:1px dashed rgba(242,235,221,.35)}
+.ec-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,2,.55) 0%,rgba(8,5,2,0) 34%,rgba(8,5,2,0) 52%,rgba(8,5,2,.88) 100%)}
+.ec-top{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.ec-tag{font-size:13px;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-chip{flex-shrink:0;display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:rgba(12,8,3,.62);font-family:var(--mono);font-size:12px;letter-spacing:0}
+.ec-chip.hot{background:#E7B877;color:#1C130A}
+.ec-met{position:absolute;left:12px;top:46px;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 4px;border-radius:999px;background:rgba(12,8,3,.62);font-size:12px;pointer-events:none}
+.ec-met .pmk{box-shadow:0 0 0 1px rgba(242,235,221,.5)}
+.ec-note{position:absolute;left:14px;bottom:52px;font-size:12px;color:#DCD3C4;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
+.ec-edge{position:absolute;left:0;right:0;bottom:0;height:40px;padding:0 6px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));background:#120C07;box-shadow:inset 0 1px 0 rgba(242,235,221,.07);pointer-events:none}
+.eg{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 0 6px}
+.eg-h{display:flex;gap:7px}
+.eg-h i{width:8px;height:5px;border-radius:1.5px;background:#2B241D}
+.eg-n{font-family:var(--mono);font-size:10px;line-height:1;color:rgba(242,235,221,.3)}
+.eg.on{background:var(--w)}
+.eg.on i{background:var(--c);box-shadow:0 0 7px var(--g)}
+.eg.on .eg-n{color:#E7B877}
+.eg.me{background:radial-gradient(70% 100% at 50% 25%,rgba(242,235,221,.16),transparent 75%)}
+.eg.me i{background:#F2EBDD;box-shadow:0 0 6px rgba(242,235,221,.75)}
+.eg.me .eg-n{color:#F2EBDD}
+.ec-plus{position:absolute;right:14px;bottom:50px;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--grain),var(--paper);color:var(--pink);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.ec-plus:active{transform:translateY(1px);filter:brightness(.93)}
+/* first-visit guide */
+.eguide{position:relative;margin:6px 20px 8px;padding:16px 14px 14px;border-radius:10px;background:rgba(242,235,221,.06)}
+.eguide .eg-x{position:absolute;right:2px;top:2px;color:var(--mut)}
+.eguide ol{margin:0;padding:0 28px 0 0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.eguide li{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;text-align:center}
+.gi{display:flex;align-items:center;justify-content:center;height:40px}
+.gi.g1{width:58px;border:1px dashed rgba(242,235,221,.5)}
+.gi.g2{width:82px;padding:0 4px;background:#120C07;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:center;justify-items:center}
+.gi.g2 i{width:8px;height:5px;border-radius:1.5px;background:#2B241D}
+.gi.g3{width:82px;padding:6px 4px;background:#131313;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.gi.g3 img{width:100%;height:100%;object-fit:cover;display:block}
+/* tabs */
+.etabs{flex-shrink:0;height:82px;padding-bottom:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#120D08;border-top:1px solid rgba(242,235,221,.1)}
+.etab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--mut)}
+.etab.on{color:var(--fg)}
+.etab .nd{position:absolute;top:12px;left:calc(50% + 9px);width:6px;height:6px;border-radius:50%;background:#E7B877}
+/* 내 필름 */
+.ef-l{margin:0;padding:12px 20px 10px;font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--mut)}
+.efg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 20px 8px}
+.ef{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#131313}
+.ef img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.18)}
+.ef-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,2,0) 55%,rgba(8,5,2,.85))}
+.ef-t{position:absolute;left:10px;bottom:9px;font-size:12px}
+.ef-n{position:absolute;right:10px;bottom:9px;font-size:11px;color:#DCD3C4}
+.ef-new{position:absolute;left:8px;top:8px;height:24px;padding:0 9px;display:flex;align-items:center;border-radius:999px;background:#E7B877;color:#1C130A;font-size:11px}
+.ef-none{margin:0;padding:40px 20px 0;font-size:14px;color:var(--mut)}
+/* paper-label primary button */
+.epri{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:52px;border-radius:3px;background:var(--grain),var(--paper);color:var(--pink);font-size:15px;font-weight:500;letter-spacing:.02em;
+  box-shadow:inset 0 0 0 1px rgba(28,19,10,.4),0 1px 0 rgba(0,0,0,.3);outline:1px solid rgba(28,19,10,.24);outline-offset:-5px;transition:transform .2s ease,filter .2s ease}
+.epri:active:not(:disabled){transform:translateY(1px);filter:brightness(.93)}
+.epri:disabled{background:rgba(232,221,198,.07);color:rgba(242,235,221,.62);box-shadow:inset 0 0 0 1px rgba(242,235,221,.3);outline:1px dashed rgba(242,235,221,.16)}
+/* a roll, full screen */
+.vw-bar{flex-shrink:0;display:flex;align-items:center;gap:6px;padding:46px 16px 8px 8px;border-bottom:1px solid rgba(242,235,221,.1)}
+.vw-tag{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;letter-spacing:.06em;color:#C08A45}
+.vw-cnt{flex-shrink:0;font-size:12px;color:var(--mut)}
+.vw-bar .chead{flex:1;min-width:0}
+.vws .body{padding:0}
+.vw-hd{padding:20px 20px 0;display:flex;flex-direction:column;gap:6px}
+.vw-hd h1{margin:0;font-size:22px;line-height:1.35;font-weight:500;letter-spacing:-.025em}
+.vw-hd p{margin:0;font-size:13px;line-height:1.6;color:var(--mut)}
+.vw-hd .vw-note{margin-top:4px;font-size:12px}
+.vw-hd .vw-note.amb{color:#E7B877}
+.vw-met{margin-top:8px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:6px;background:rgba(242,235,221,.06);font-size:13px;line-height:1.5}
+.vw{--ez:cubic-bezier(.4,0,.2,1);width:300px;margin:22px auto 32px}
+.vw-stage{position:relative;width:300px;height:108px;overflow:hidden;transition:height var(--T) var(--ez)}
+.vw-reveal{position:absolute;left:0;top:0;width:300px;height:42px;overflow:hidden;transition:height var(--T) var(--ez)}
+.vw.open .vw-stage,.vw.open .vw-reveal{height:var(--full)}
+.vw-fr{position:absolute;left:0;width:300px;height:178px;background:#131313}
+.vw-sp{position:absolute;top:0;bottom:0;width:8px;background:repeating-linear-gradient(180deg,#3E3830 0 6px,transparent 6px 14px)}
+.vw-sp.l{left:6px}.vw-sp.r{right:6px}
+.vw-img,.vw-hid,.vw-emp{position:absolute;left:20px;top:4px;width:260px;height:170px}
+.vw-img{object-fit:cover;display:block;filter:sepia(.18) contrast(1.04)}
+.vw-hid{overflow:hidden}
+.vw-hid .fog{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);filter:blur(12px) sepia(.35) saturate(.8) contrast(.86) brightness(.9)}
+.vw-hid .hatch{position:absolute;inset:0;background-color:rgba(12,8,3,.22);background-image:repeating-linear-gradient(135deg,rgba(242,235,221,.05) 0 2px,transparent 2px 6px)}
+.vw-hl{position:absolute;left:10px;bottom:8px;font-size:10px;letter-spacing:.08em;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.vw-emp{border:1px dashed rgba(242,235,221,.32);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.08em;color:var(--mut)}
+.vw-no{position:absolute;right:26px;bottom:9px;font-size:10px;letter-spacing:.08em;color:#E7B877;text-shadow:0 1px 2px rgba(0,0,0,.7);pointer-events:none}
+.vw-me{position:absolute;left:28px;top:12px;display:flex;align-items:center;gap:6px;padding:3px 8px 3px 6px;border-radius:999px;background:rgba(12,8,3,.66);font-size:10px}
+.vw-me::before{content:"";width:7px;height:7px;border-radius:50%;background:#F2EBDD}
+.vw-hrt{position:absolute;right:22px;top:6px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.vw-hrt span{width:32px;height:32px;border-radius:50%;background:rgba(12,8,3,.55);display:flex;align-items:center;justify-content:center}
+.vw-hrt.on svg{fill:#E7B877;stroke:#E7B877}
+.vw-who{position:absolute;left:24px;bottom:7px;display:flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 4px;border-radius:999px;background:rgba(12,8,3,.6);font-size:11.5px}
+.vw-shade{position:absolute;inset:0;background:#000;opacity:.55;transition:opacity .2s ease-out;pointer-events:none}
+.vw.open .vw-shade{opacity:0;transition:opacity .65s ease-out var(--dl)}
+.vw-curl{position:absolute;left:0;right:0;bottom:0;height:76px;background:linear-gradient(180deg,rgba(8,5,2,0),rgba(8,5,2,.5) 40%,rgba(8,5,2,.9));transition:opacity .15s;pointer-events:none}
+.vw.open .vw-curl{opacity:0;transition:opacity .3s var(--fade)}
+.vw-tongue{position:absolute;left:0;top:78px;width:300px;height:26px;background:#131313;clip-path:polygon(0 0,100% 0,100% 100%,58% 100%,50% 45%,0 45%);transition:opacity .3s;pointer-events:none}
+.vw.open .vw-tongue{opacity:0}
+.vw-coil{position:absolute;left:0;top:0;width:300px;height:84px;z-index:2;overflow:hidden;border-radius:9px;background:#131313;pointer-events:none;
+  box-shadow:inset 12px 0 12px -6px rgba(0,0,0,.85),inset -12px 0 12px -6px rgba(0,0,0,.85),0 10px 18px rgba(0,0,0,.55);transform-origin:50% 100%;transition:transform var(--T) var(--ez),opacity .16s ease-out}
+.vw.open .vw-coil{transform:translate3d(0,var(--run),0) scale(.98,.7);opacity:0;transition:transform var(--T) var(--ez),opacity .3s ease-out var(--fade)}
+.vw-cv{position:absolute;left:20px;top:-40px;width:260px;height:170px;object-fit:cover}
+.vw-cv.none{top:0;bottom:0;height:auto;background:#2A231B repeating-linear-gradient(135deg,rgba(242,235,221,.07) 0 3px,transparent 3px 8px)}
+.vw-gl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,2,.94) 0%,rgba(8,5,2,.4) 24%,rgba(255,236,205,.16) 44%,rgba(8,5,2,.12) 58%,rgba(8,5,2,.9) 100%)}
+.vw-cl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.12em;color:#E7B877;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+@keyframes vwDn{from{background-position:0 0}to{background-position:0 168px}}
+@keyframes vwUp{from{background-position:0 0}to{background-position:0 -168px}}
+.vw.open .vw-coil .vw-sp{animation:vwDn var(--T) var(--ez) both}
+.vw.closing .vw-coil .vw-sp{animation:vwUp var(--T) var(--ez) both}
+.vw.snap,.vw.snap *{transition:none!important;animation:none!important}
+.vw-foot{flex-shrink:0;display:flex;flex-direction:column;gap:10px;padding:14px 20px 30px;background:#120D08;border-top:1px solid rgba(242,235,221,.1)}
+.vw-foot p{margin:0;font-size:13px;line-height:1.55;color:#DCD3C4}
+.vw-foot p.amb{color:#E7B877}
+/* putting a photo in */
+.jsheet{gap:14px;padding:10px 20px 30px;border-radius:18px 18px 0 0}
+.jsheet .grab{margin-bottom:0}
+.js-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--mut)}
+.js-hd .mono{font-size:14px;letter-spacing:.04em;color:#E7B877}
+.js-pv{position:relative;height:210px;border-radius:4px;overflow:hidden;background:#131313;display:flex;align-items:center;justify-content:center}
+.js-pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.3) contrast(1.06) saturate(.88) brightness(.94)}
+.js-vig{position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(8,5,2,.6)}
+.js-chips{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+.js-chips span{height:24px;padding:0 9px;display:flex;align-items:center;border-radius:999px;background:rgba(12,8,3,.66);font-size:11px}
+.js-ph{font-size:14px;color:var(--mut)}
+.js-al{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.js-a{display:block;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:#131313;outline:2px solid transparent;outline-offset:2px}
+.js-a.on{outline-color:#F2EBDD}
+.js-a img{width:100%;height:100%;object-fit:cover;display:block}
+.js-a.up{display:flex;align-items:center;justify-content:center;border:1px dashed rgba(242,235,221,.4);color:var(--fg);cursor:pointer}
+.js-note{margin:0;font-size:12px;line-height:1.6;color:var(--mut)}
+.js-note.amb{color:#E7B877}
+/* terms: what other people can see of you, said before anything is uploaded */
+.tnote{margin:16px 0 0;font-size:12px;line-height:1.7;color:var(--mut)}
+/* a person */
+.usheet .ubtns{grid-template-columns:1fr}
+.u-from{margin-top:18px;display:flex;align-items:center;gap:12px;padding:10px;border-radius:6px;background:rgba(242,235,221,.06);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.u-from img{width:44px;height:54px;object-fit:cover;border-radius:2px;flex-shrink:0}
+.u-from small{display:block;margin-top:3px;font-family:var(--kr);font-size:12px;letter-spacing:0;color:var(--mut)}
+/* chat: the photo it started from */
+.e2.chat .body{padding-bottom:104px}
+.c-print{position:relative;display:block;width:150px;padding:6px 6px 22px;background:var(--grain),var(--paper);border-radius:2px;box-shadow:0 3px 14px rgba(0,0,0,.5)}
+.c-print img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.c-print .mono{position:absolute;left:8px;right:8px;bottom:5px;font-size:8.5px;letter-spacing:.1em;color:rgba(28,19,10,.62);text-align:right}
+.c-why{font-size:13px;font-weight:500;color:var(--fg)}
+.e2 .cintro{margin-top:18px}
+@media (prefers-reduced-motion:reduce){
+  .vw-stage,.vw-reveal,.vw-shade,.vw-curl,.vw-tongue,.vw-coil{transition:none!important}
+  .vw .vw-sp{animation:none!important}
+}
+</style></head><body>
 <title>fillmine 1안 (Copy)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -623,10 +795,10 @@ button.lr{width:100%;text-align:left}
 </style>
 
 <div class="page">
-  <div class="meta"><span>1안 · 주제별 필름 · Full layout / 390 × 844</span><span>Mobile web · 14 screens</span></div>
+  <div class="meta"><span>1안 · 사진 카드 · Full layout / 390 × 844</span><span>Mobile web · 15 screens</span></div>
   <header class="intro">
     <h1 aria-label="fillmine"><i aria-hidden="true"><span class="lf">f</span>illmine</i><sup aria-hidden="true">®</sup></h1>
-    <p><b>모르는 사람과 한 롤.</b> 10컷이 차면 함께 현상되고, 모두에게 공개돼요.</p>
+    <p><b>모르는 사람과 한 롤.</b> 10장이 모이면 함께 현상되고, 참여한 사람끼리만 봐요.</p>
   </header>
   <main class="board" id="board"></main>
   <p class="credit">Example photos from Unsplash: Stepan Severinoff, Kafai Liu, Fredrik Öhlander, Mohammad Dadkhah, C. G., Dariia Lemesheva, Khachik Simonian, Divyan Rajveer Rana, Zac Cain, Patrick Hodskins, Ephraim Mayrena, Ardi Evans, Dominic Swain, Tanya Trofymchuk, pure julia, Alexander Lunyov, Zoe, Julen Rey Azcona, Diego Marín.</p>
@@ -737,31 +909,38 @@ function rollPhotos(k,avoid){
 }
 
 /* ---------- data ---------- */
-var TERMS=[{key:'terms',req:true,label:'서비스 이용약관'},{key:'privacy',req:true,label:'개인정보 수집·이용 동의'},{key:'age',req:true,label:'만 14세 이상 확인'},{key:'notify',req:false,label:'새 롤 알림 받기'}];
-// your rolls when you join them: cuts already on the roll, people on it (you included), days left
-var MINE=[{filled:6,people:5,days:3},{filled:3,people:3,days:6},{filled:8,people:6,days:1}];
-var CATS=['전체','패션','자연','계절·날씨','여행','음식','반려동물','일상 순간','영화·콘텐츠','운동·활동'];
-// open rolls and who is already on them (img = the photo pool its frames come from)
+var TERMS=[{key:'terms',req:true,label:'서비스 이용약관'},{key:'privacy',req:true,label:'개인정보 수집·이용 동의'},{key:'age',req:true,label:'만 19세 이상 확인'},{key:'notify',req:false,label:'새 롤 알림 받기'}];
+// the keyword rolls you join at onboarding: cuts already on the roll (yours included) and hours left of its 24
+var MINE=[{filled:9,hours:2},{filled:3,hours:21},{filled:6,hours:14}];
+// what each keyword roll is about
+var TITLE={'OOTD':'오늘 입은 옷','노을':'요즘 본 노을','창밖':'창밖으로 본 것','골목':'출근길 골목','카페':'자주 가는 카페','비 오는 날':'비 오는 날의 창','산책길':'점심 산책길',
+  '밤거리':'퇴근 후 밤거리','동물':'우리 동네 동물','식탁':'오늘 먹은 것','하늘':'오늘 올려다본 하늘','여행':'가장 최근 다녀온 곳','오래된 것':'오래 간직한 물건'};
+/* open rolls you can join: cuts so far, hours left (null = no photo yet; the 24 hours start with the first one),
+   the photo pool its frames come from, and who is already on it */
 var OPEN=[
-  {tag:'#OOTD',title:'오늘 입은 옷',cat:'패션',filled:6,days:2,img:'OOTD',crew:['바다수집가','소매끝','단추','실루엣','주머니']},
-  {tag:'#바다',title:'요즘 본 바다',cat:'자연',filled:5,days:3,img:'바다',crew:['느린셔터','비냄새','물결','등대']},
-  {tag:'#디저트',title:'오늘의 달달한 것',cat:'음식',filled:8,days:1,img:'카페',crew:['식은커피','설탕','오후세시','빈의자','첫차']},
-  {tag:'#고양이',title:'우리 집 고양이의 하루',cat:'반려동물',filled:3,days:5,img:'동물',crew:['나뭇잎배','모퉁이']},
-  {tag:'#공연',title:'최근에 본 공연',cat:'영화·콘텐츠',filled:4,days:4,img:'밤거리',crew:['밤의산책','가로등','등대']},
-  {tag:'#회식',title:'회식 자리 테이블 위',cat:'일상 순간',filled:7,days:2,img:'식탁',crew:['식은커피','빈의자','첫차','설탕']},
-  {tag:'#실외운동',title:'달리다 멈춰서 본 풍경',cat:'운동·활동',filled:2,days:6,img:'산책길',crew:['물결','골목끝']},
-  {tag:'#첫눈',title:'올해 처음 본 계절',cat:'계절·날씨',filled:4,days:3,img:'하늘',crew:['흐린날','종이비행기','등대']},
-  {tag:'#국내',title:'가장 최근 다녀온 곳',cat:'여행',filled:3,days:5,img:'골목',crew:['바다수집가','골목끝']}
+  {tag:'#바다',title:'요즘 본 바다',filled:4,hours:20,img:'바다',crew:['흐린날','비냄새','물결']},
+  {tag:'#디저트',title:'오늘의 달달한 것',filled:9,hours:3,img:'카페',crew:['식은커피','설탕','오후세시','빈의자','첫차','단추','등대','골목끝']},
+  {tag:'#회식',title:'회식 자리 테이블 위',filled:7,hours:6,img:'식탁',crew:['빈의자','첫차','설탕','막차','담벼락','네온']},
+  {tag:'#공연',title:'최근에 본 공연',filled:5,hours:11,img:'밤거리',crew:['가로등','등대','앙코르','네온']},
+  {tag:'#고양이',title:'우리 집 고양이의 하루',filled:3,hours:17,img:'동물',crew:['나뭇잎배','모퉁이']},
+  {tag:'#실외운동',title:'달리다 멈춰서 본 풍경',filled:2,hours:22,img:'산책길',crew:['물결','골목끝']},
+  {tag:'#첫눈',title:'올해 처음 본 계절',filled:0,hours:null,img:'하늘',crew:[]}
 ];
+/* rolls that filled up and developed without you. to you they stay as they looked while filling:
+   the fogged first photo and colour, never the prints */
+var SHUT=[{tag:'#퇴근길',title:'퇴근길에 올려다본 것',n:10,at:'1시간 전',img:'하늘'},{tag:'#빵',title:'오늘 고른 빵',n:7,at:'5시간 전',img:'식탁'}];
+// the album shown when you put a photo in (the phone's own gallery is one tap further)
+var ALBUM=['노을','카페','골목','산책길','하늘','식탁'];
 /* people you have met on rolls. a person is always a mark, never a face.
-   past = developed rolls you were both on; mate: '' | 'out' (you asked) | 'in' (they asked) | 'yes' */
+   past = developed rolls you were both on; mate: '' | 'out' (you poked) | 'in' (they poked you) | 'yes' (both poked: mates).
+   only someone you have shared two or more rolls with can be poked */
 var PEOPLE={
   '느린셔터':{mk:1,past:['#바다','#공연','#골목'],mate:'yes'},
   '바다수집가':{mk:0,past:['#바다','#OOTD','#공연','#골목'],mate:'yes'},
   '밤의산책':{mk:3,past:['#바다','#밤거리'],mate:'yes'},
   '흐린날':{mk:4,past:['#바다','#밤거리'],mate:'in'},
-  '비냄새':{mk:6,past:['#바다'],mate:'in'},
-  '나뭇잎배':{mk:7,past:['#골목'],mate:'out'},
+  '비냄새':{mk:6,past:['#바다'],mate:''},
+  '나뭇잎배':{mk:7,past:['#골목'],mate:''},
   '파도소리':{mk:2,past:['#바다'],mate:''},
   '식은커피':{mk:8,past:['#공연'],mate:''}
 };
@@ -769,30 +948,20 @@ var STRANGERS=['오후세시','가로등','첫차','종이비행기','모퉁이'
 // their marks, chosen so no two people on the same roll wear the same one (5, the window, is yours)
 var STR_MK={'오후세시':3,'가로등':6,'첫차':7,'종이비행기':3,'모퉁이':0,'단추':8,'실루엣':1,'소매끝':3,'주머니':7,'물결':2,'등대':0,'설탕':0,'빈의자':4,'골목끝':1,
   '옷장':3,'첫단추':6,'회색코트':2,'앙코르':4,'네온':1,'막차':6,'담벼락':2};
-// everyone else on a roll besides you: the developed #바다 roll, then the three demo rolls
+// people we know on a roll besides you: the developed #바다 roll, then the three demo rolls
 var CREWS={'바다':['느린셔터','파도소리','흐린날','바다수집가','밤의산책','비냄새'],
   '노을':['파도소리','오후세시','가로등','첫차'],'창밖':['종이비행기','모퉁이'],'OOTD':['흐린날','단추','실루엣','소매끝','주머니']};
-/* rolls that already developed before today. a past roll's id starts with '~' so it never collides with a live roll
-   on the same keyword. each one: its tag, days ago, the photos of its first frames, which frames are yours,
-   and the people who were on it (the same people whose 'past' lists name it) */
+/* rolls you were on that already developed. a past roll's id starts with '~' so it never collides with a live roll
+   on the same keyword. each one: its tag, days ago, how many cuts it developed with (24 hours can close it early),
+   the photos of its first frames, your frame, and the people we know on it (the same people whose 'past' lists name it) */
 var PASTR={
-  '~바다':{tag:'#바다',off:-2,no:'07',me:[1,7],mine:[['여행',0],['하늘',1]]},
-  '~OOTD':{tag:'#OOTD',off:-12,no:'06',photos:['OOTD','OOTD:2','OOTD:3','OOTD:4','OOTD:5','OOTD:6'],me:[2],crew:['바다수집가','옷장','첫단추','회색코트']},
-  '~공연':{tag:'#공연',off:-30,no:'05',photos:['밤거리','카페','골목','식탁','밤거리','여행'],me:[2],crew:['느린셔터','바다수집가','식은커피','앙코르']},
-  '~밤거리':{tag:'#밤거리',off:-49,no:'04',photos:['밤거리','창밖','골목','비 오는 날','카페','밤거리'],me:[2],crew:['밤의산책','흐린날','네온','막차']},
-  '~골목':{tag:'#골목',off:-72,no:'03',photos:['골목','창밖','산책길','식탁','골목','오래된 것'],me:[2],crew:['느린셔터','바다수집가','나뭇잎배','담벼락']}
+  '~바다':{tag:'#바다',title:'요즘 본 바다',off:-2,no:'07',n:10,me:[1],mine:[['여행',0]]},
+  '~OOTD':{tag:'#OOTD',title:'오늘 입은 옷',off:-12,no:'06',n:6,photos:['OOTD','OOTD:2','OOTD:3','OOTD:4','OOTD:5','OOTD:6'],me:[2],crew:['바다수집가','옷장','첫단추','회색코트']},
+  '~공연':{tag:'#공연',title:'최근에 본 공연',off:-30,no:'05',n:10,photos:['밤거리','카페','골목','식탁','밤거리','여행'],me:[2],crew:['느린셔터','바다수집가','식은커피','앙코르']},
+  '~밤거리':{tag:'#밤거리',title:'퇴근 후 밤거리',off:-49,no:'04',n:8,photos:['밤거리','창밖','골목','비 오는 날','카페','밤거리'],me:[2],crew:['밤의산책','흐린날','네온','막차']},
+  '~골목':{tag:'#골목',title:'출근길 골목',off:-72,no:'03',n:10,photos:['골목','창밖','산책길','식탁','골목','오래된 것'],me:[2],crew:['느린셔터','바다수집가','나뭇잎배','담벼락']}
 };
 PASTR['~바다'].crew=CREWS['바다'];
-// likes and comments already on each frame of a developed roll
-var LIKES=[23,8,15,31,12,9,27,6,18,11];
-var CMT_N=[2,1,3,0,1,2,1,0,2,1];
-var CMT_T=['이 빛 좋다','색이 진짜 필름 같아요','바람 소리 들리는 것 같아요','어디서 찍었어요?','이번 롤 최고 컷','구도 좋아요','따뜻하다','이 사진 보고 나가고 싶어졌어요','조용해서 좋아요','저도 그 시간에 나가 있었어요','다음 롤도 같이 해요','이 롤 끝나서 아쉬워요'];
-var CMT_O=['코트 어디 거예요?','색 조합 좋아요','부츠 예뻐요','오늘 날씨랑 딱이네요','가방 정보 알 수 있을까요','저도 이렇게 입고 싶다'];
-var CMT_AT=['어제','1시간 전','12분 전','3분 전'];
-function seedCm(k,i,crew,owner){var T=k==='OOTD'?CMT_O:CMT_T,out=[];
-  for(var j=0;j<CMT_N[i];j++){var nm=crew[(i+j*2+1)%crew.length];if(nm===owner)nm=crew[(i+j*2+2)%crew.length];
-    out.push({who:nm,t:T[(i*2+j)%T.length],at:CMT_AT[Math.min(3,j+(i%2))]})}
-  return out}
 // 1:1 chats with your mates (me:1 = you sent it; day = days ago, as an offset)
 var CHAT0={
   '느린셔터':[{me:0,t:'#바다 롤 잘 봤어요. 하늘 사진 좋던데요',at:'오후 8:40',day:-1},{me:1,t:'고마워요! 비 막 그쳤을 때였어요',at:'오후 8:52',day:-1},{me:0,t:'다음 롤도 같이 해요',at:'오전 9:12',day:0}],
@@ -815,14 +984,13 @@ var AV=[
 var AVN=['필름통','카메라','렌즈','필름 한 컷','달','창문'];
 var DEMO=['노을','창밖','OOTD'];
 // mood photo per screen (the winding transition stays a black darkroom)
-var GROUND={login:'lake',ob1:'letters',ob2:'cross',ob3:'beach',roll:'field','home:home':'city','home:mine':'cloud','home:mates':'letters',
-  pub:'beach',photo:'beach',noti:'cross',chat:'letters'};
+var GROUND={login:'lake',ob1:'letters',ob2:'cross',ob3:'beach'};
 // a roll's numbers follow its keyword, not the order it was picked in
 function mstat(k){var d=DEMO.indexOf(k);return MINE[(d>=0?d:KW.indexOf(k))%3]}
 function hash(t){var h=7;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%9973;return h}
 function mkOf(nm){if(PEOPLE[nm])return PEOPLE[nm].mk;if(STR_MK[nm]!=null)return STR_MK[nm];var m=hash(nm)%8;return m>=5?m+1:m}
 // who else is on a roll of yours; a keyword without a set crew draws one person you know and some new faces
-function crewOf(k){if(CREWS[k])return CREWS[k];var n=Math.max(1,mstat(k).people-1),h=hash(k),known=Object.keys(PEOPLE),out=[known[h%known.length]];
+function crewOf(k){if(CREWS[k])return CREWS[k];var n=Math.max(1,mstat(k).filled-1),h=hash(k),known=Object.keys(PEOPLE),out=[known[h%known.length]];
   for(var j=1;j<n;j++)out.push(STRANGERS[(h+j*5)%STRANGERS.length]);return out}
 function ord(n){return (['','첫','두','세','네','다섯','여섯','일곱','여덟','아홉','열'][n]||n)+' 번째'}
 function pkOfTag(tag){var k=tag.slice(1);if(POOL[k]||IMG[k])return k;var o=OPEN.filter(function(x){return x.tag===tag})[0];return o?o.img:'하늘'}
@@ -868,6 +1036,7 @@ function cellHtml(c){
       (c.rv?'<i class="who">'+svg(AV[c.who||0],16,1.3)+'</i><i class="amb"></i>':'')+
       (c.me?'<i class="me"></i>':'')+(c.by!=null?'<i class="by">'+svg(AV[c.by],8,1.6)+'</i>':'')+num+'</div>';}
   if(c.up) return '<label class="cell up" aria-label="'+esc(c.up)+' 첫 컷 올리기"><input type="file" accept="image/*" class="hid" data-file="cut" data-k="'+esc(c.up)+'">'+svg(I.plus,16,1.4)+'</label>';
+  if(c.glow) return '<div class="'+cls+' dv glow" style="background:'+c.glow+';'+sty+'"'+(c.o!=null?' data-o="'+c.o+'"':'')+'>'+num+'</div>';
   return '<div class="'+cls+' '+(c.dev?'dv':'empty')+'"'+at+'>'+(c.dev&&c.who!=null?'<i class="who">'+svg(AV[c.who],14,1.3)+'</i>':'')+num+'</div>';
 }
 function strip(tag,cells,no,style,side,edgeHtml){
@@ -885,15 +1054,45 @@ function strip(tag,cells,no,style,side,edgeHtml){
 // a few frames from a roll, for small strips (profile, chat)
 function thumbs(tag,n){return rollPhotos(pkOfTag(tag)).slice(0,n).map(function(c){return {src:c.src,flip:c.flip,pos:c.pos}})}
 
+/* ---------- colour of a hidden cut ----------
+   until a roll develops, someone else's cut shows only the colours of its photo, never the photo.
+   each keyword has a small palette; every third frame borrows another keyword's, so a roll is never one flat colour */
+var PAL={'노을':['#E9A46B','#B8616A','#3B2A3E'],'창밖':['#9DB2BF','#E7D8C1','#4A5560'],'골목':['#C9A27E','#6B5545','#2E2A28'],'카페':['#C8A07A','#5A3E2E','#8A6A50'],
+  '비 오는 날':['#7F8C96','#3D4A55','#5E6A74'],'산책길':['#9DB07A','#E4D7A8','#4B5A3A'],'밤거리':['#F0B35A','#B6445A','#2C3550'],'식탁':['#D9B48A','#8C4A32','#5E3A28'],
+  '하늘':['#8FB3D9','#E8EEF4','#5A7BA6'],'여행':['#7FB0C0','#E9D2A6','#3E5E6E'],'오래된 것':['#B79B73','#5C4A38','#3E3226'],'바다':['#5E8FA8','#CFE0E6','#2C4A5C'],
+  'OOTD':['#C8B6A2','#8C6E5A','#3A3633'],'동물':['#C2A98A','#6E5A48','#2E2925']};
+var RING=['하늘','노을','창밖','골목','카페','산책길','여행','바다','비 오는 날','밤거리','식탁','오래된 것'];
+function palAt(kw,i){return PAL[kw==='OOTD'||i%3!==2?kw:RING[(i*5)%RING.length]]||PAL['하늘']}
+function hexA(h,a){return 'rgba('+parseInt(h.slice(1,3),16)+','+parseInt(h.slice(3,5),16)+','+parseInt(h.slice(5,7),16)+','+a+')'}
+function glowAt(kw,i){var p=palAt(kw,i),x1=18+(i*17)%40,y1=22+(i*23)%36,x2=52+(i*13)%36,y2=48+(i*11)%36;
+  return 'radial-gradient(66% 70% at '+x1+'% '+y1+'%,'+p[0]+',transparent 72%),radial-gradient(72% 76% at '+x2+'% '+y2+'%,'+p[1]+',transparent 74%),'+p[2]}
+// a roll's first photo is its cover, fogged for as long as it is shown to anyone who cannot see the prints
+var FOG='blur(12px) sepia(.35) saturate(.8) contrast(.86) brightness(.9)';
+var CLOCK='<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+  LOCK='<rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  XX='<path d="M6 6l12 12M18 6L6 18"/>',SRCH='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>';
+function hv(h){return h==null?99:h}
+function leftTxt(h){return h==null?'첫 사진을 기다려요':h+'시간 남음'}
+function agoOf(off){if(!off)return '방금';if(off===-1)return '어제';if(off>-7)return (-off)+'일 전';var d=new Date();d.setDate(d.getDate()+off);return (d.getMonth()+1)+'월 '+d.getDate()+'일'}
+function monthOf(off){var d=new Date();d.setDate(d.getDate()+(off||0));return (d.getMonth()+1)+'월'}
+function devLine(n,when){return (n>=EXP?EXP+'컷이 다 차서 현상됐어요':'24시간이 지나 '+n+'컷으로 현상됐어요')+' · '+when}
+// the lower edge of a roll card is the film's own edge: an exposed frame lets its photo's colour
+// shine through the sprocket holes, your frame glows ivory, an unexposed one stays dark
+function edge(pk,filled,my){var h='';
+  for(var i=0;i<EXP;i++){var c='';
+    if(i===my)c=' me';
+    else if(i<filled){var p=palAt(pk,i)[0];c=' on" style="--c:'+p+';--g:'+hexA(p,.85)+';--w:radial-gradient(70% 100% at 50% 25%,'+hexA(p,.26)+',transparent 75%)'}
+    h+='<span class="eg'+c+'"><span class="eg-h"><i></i><i></i></span><span class="eg-n">'+(i+1)+'</span></span>'}
+  return '<div class="ec-edge" aria-hidden="true">'+h+'</div>'}
+
+
 /* ---------- app instance ---------- */
 function App(root,start,PHASE){
-  var s={screen:'login',sheet:false,agree:{},nick:'',avatar:-1,photo:'',kws:[],cuts:{},tab:'home',cat:'전체',roll:0,added:{},
-    newDev:['mine','pub','photo','user'].indexOf(start)<0,devs:['~바다'],playDev:false,lastCut:null,lastKw:null,lastAdd:null,
-    open:null,joined:[],hist:[],restoreY:null,toBottom:false,focusIn:null,
-    user:null,pubk:'~바다',ph:0,liked:{},cmts:{},lastLike:null,lastCm:null,
-    chat:null,chats:{},unread:{'느린셔터':1,'밤의산책':1},draft:'',cdraft:'',typing:null,lastMsg:false,
-    poked:{},noti:[],notiNew:true,toast:null,ppl:{}},timer=null,loop=null,tt=null;
-  // every phone keeps its own copy of the people it knows, their mate state and the chats
+  var s={screen:'login',sheet:false,agree:{},nick:'',avatar:-1,kws:[],cuts:{},tab:'home',rv:null,coilOpen:true,joined:[],hist:[],restoreY:null,toBottom:false,focusIn:null,
+    user:null,ufrom:null,from:{},liked:{},likedOnce:false,join:null,pick:null,guide:false,search:false,newDev:false,
+    chat:null,chats:{},unread:{'느린셔터':1,'밤의산책':1},draft:'',typing:null,lastMsg:false,
+    poked:{},noti:[],notiNew:true,toast:null,ppl:{},lastCut:null,lastKw:null},timer=null,loop=null,tt=null,coilT=null;
+  // every phone keeps its own copy of the people it knows, who poked whom, and the chats
   Object.keys(PEOPLE).forEach(function(nm){var p=PEOPLE[nm];s.ppl[nm]={mk:p.mk,past:p.past.slice(),mate:p.mate}});
   Object.keys(CHAT0).forEach(function(nm){s.chats[nm]=CHAT0[nm].map(function(m){return Object.assign({},m)})});
 
@@ -903,45 +1102,45 @@ function App(root,start,PHASE){
   // a person's mark; '' is you (the ivory disc)
   function pmark(nm,sz){var me=!nm,n=me?myMk():P(nm).mk;return '<span class="pmk'+(me?' me':'')+'" style="width:'+sz+'px;height:'+sz+'px">'+svg(AV[n],Math.round(sz*.52),1.3)+'</span>'}
 
+  /* the rolls you are on, one photo per person.
+     a keyword roll from onboarding already had others on it, so your photo is its newest frame;
+     an open roll you join takes your photo into its next frame. at 10 a roll develops */
   function rolls(){
-    var a=s.kws.map(function(k,i){var m=mstat(k),ad=s.added[k]||[];
-      return {k:k,pk:k,tag:'#'+k,no:'0'+(i+1),filled:Math.min(EXP,m.filled+ad.length),people:m.people,days:m.days,first:s.cuts[k]||IMG[k],added:ad,crew:crewOf(k)}});
-    s.joined.forEach(function(j){var o=OPEN[j.i],k=o.tag.slice(1),ad=s.added[k]||[];
-      a.push({k:k,pk:o.img,tag:o.tag,no:'0'+(a.length+1),filled:Math.min(EXP,o.filled+1+ad.length),people:o.crew.length+1,days:o.days,first:j.first,added:ad,crew:o.crew})});
+    var a=s.kws.map(function(k,i){var m=mstat(k);
+      return {k:k,pk:k,tag:'#'+k,title:TITLE[k]||k,no:'0'+(i+1),filled:m.filled,my:m.filled-1,hours:m.hours,first:s.cuts[k]||IMG[k],crew:crewOf(k)}});
+    s.joined.forEach(function(j){var o=OPEN[j.i];
+      a.push({k:o.tag.slice(1),pk:o.img,tag:o.tag,title:o.title,no:'0'+(a.length+1),filled:o.filled+1,my:o.filled,hours:o.hours==null?24:o.hours,first:j.first,crew:o.crew,oi:j.i})});
     return a}
-  function cells10(r,withNo){
-    // people who were already on the roll when you joined, then your first cut, then the cuts you added
-    var out=[],nStr=Math.max(0,r.filled-1-r.added.length);
-    for(var j=0;j<nStr;j++){var nm=r.crew[j%r.crew.length];out.push({dev:true,who:P(nm).mk,nm:nm})}
-    out.push({src:r.first,me:1});
-    r.added.forEach(function(u){out.push({src:u,me:1,drop:u===s.lastAdd})});
-    var nx=out.length;while(out.length<EXP)out.push({});
-    if(nx<EXP)out[nx].next=1;
-    if(nx<EXP-1)out[EXP-1].last=1;
-    if(withNo)out.forEach(function(c,i){c.no=pad2(i+1)});
-    return out}
-  /* a developed (public) roll: every frame with who took it, its likes and its comments */
+  function rollOf(k){var r=null;rolls().forEach(function(x){if(x.k===k)r=x});return r}
+  // the photos on a roll in frame order: yours in your frame, the rest from the keyword's pool
+  function framesOf(r){var R=rollPhotos(r.pk,[r.first]);R[r.my]={src:r.first};return R}
+  // a roll's cover is its first photo: someone else's, unless you were first
+  function coverOf(r){return framesOf(r)[0].src}
+  function openCover(o){return o.filled?rollPhotos(o.img)[0].src:''}
+  // everyone on a roll is a different person: the people we know, then strangers
+  function fill(crew,n){var out=crew.slice(),h=hash(crew.join('')||'x');
+    for(var j=0;out.length<n&&j<STRANGERS.length;j++){var nm=STRANGERS[(h+j)%STRANGERS.length];if(out.indexOf(nm)<0)out.push(nm)}
+    while(out.length<n)out.push(out[out.length%Math.max(1,crew.length)]);return out}
+  /* a developed roll you were on: every frame and who took it. only the people on a roll ever see it this way */
   function devRoll(id){
-    var past=id.charAt(0)==='~',k=past?id.slice(1):id,r=null,R,owner=[],crew,fresh=false,date;
-    if(!past)rolls().forEach(function(x){if(x.k===id&&x.filled>=EXP)r=x});
-    if(r){var cs=cells10(r),mine=cs.filter(function(c){return c.src}).map(function(c){return c.src});
-      crew=r.crew;R=rollPhotos(r.pk,mine);cs.forEach(function(c,i){if(c.src){R[i]={src:c.src};owner[i]=''}else owner[i]=c.nm});fresh=true;date=md(0)}
-    else{var pe=PASTR[id]||{tag:'#'+k,off:-2,me:[2]};crew=pe.crew||CREWS[k]||crewOf(k);R=rollPhotos(pkOfTag(pe.tag));
+    var past=id.charAt(0)==='~',r=past?null:rollOf(id),pe=null,R,mine,crew,n,off;
+    if(r&&r.filled>=EXP){n=EXP;R=framesOf(r);mine=[r.my];crew=r.crew;off=0}
+    else{pe=PASTR[id]||{tag:'#'+id.replace('~',''),off:-2,me:[2],n:EXP};n=pe.n||EXP;R=rollPhotos(pkOfTag(pe.tag));mine=pe.me;off=pe.off;
       if(pe.photos)pe.photos.forEach(function(m,i){R[i]=Object.assign({},R[i],{src:IMG[m]})});
       if(pe.mine)pe.mine.forEach(function(m,j){R[pe.me[j]]={src:IMG[m[0]],flip:m[1]}});
-      var ci=0;for(var i=0;i<EXP;i++)owner[i]=pe.me.indexOf(i)>=0?'':crew[(ci++)%crew.length];date=md(pe.off)}
-    // a roll that just went public starts with a handful of likes and its first comments
-    var ph=R.map(function(c,i){var pid=id+':'+i,o=owner[i],cm=seedCm(k,i,crew,o);
-      if(fresh)cm=cm.slice(0,1).map(function(x){return {who:x.who,t:x.t,at:'방금'}});
-      return {c:c,i:i,me:!o,who:o,id:pid,liked:!!s.liked[pid],likes:(fresh?Math.ceil(LIKES[i]/4):LIKES[i])+(s.liked[pid]?1:0),cm:cm.concat(s.cmts[pid]||[])}});
-    var seen={},names=[];ph.forEach(function(p){if(p.who&&!seen[p.who]){seen[p.who]=1;names.push(p.who)}});
-    return {id:id,k:k,tag:'#'+k,no:r?r.no:(PASTR[id]||{}).no||'01',ph:ph,names:names,people:names.length+1,date:date}}
-  // a few frames of a roll you share with someone: latent while it is still filling, prints once it is public
+      crew=pe.crew||CREWS[pe.tag.slice(1)]||crewOf(pe.tag.slice(1))}
+    var who=fill(crew,n-mine.length),ci=0,ph=[];
+    for(var i=0;i<n;i++){var me=mine.indexOf(i)>=0,pid=id+':'+i;ph.push({c:R[i],i:i,me:me,who:me?'':who[ci++],id:pid,liked:!!s.liked[pid]})}
+    var names=[];ph.forEach(function(p){if(p.who&&names.indexOf(p.who)<0)names.push(p.who)});
+    var tag=r?r.tag:pe.tag;
+    return {id:id,k:tag.slice(1),tag:tag,title:r?r.title:(pe.title||TITLE[tag.slice(1)]||tag),ph:ph,names:names,people:names.length+1,n:n,off:off,fresh:!past}}
+  // the developed rolls you were on, newest first
+  function myDevs(){return rolls().filter(function(r){return r.filled>=EXP}).map(function(r){return r.k}).reverse().concat(['~바다','~OOTD','~공연','~밤거리','~골목'])}
+  // a few frames of a roll you share with someone: colour only while it fills, prints once it has developed
   function tagShots(tag,n){var r=null;rolls().forEach(function(x){if(x.tag===tag)r=x});
-    if(r&&r.filled<EXP)return cells10(r).slice(0,n).map(function(c){return c.src?{src:c.src,me:1}:c.dev?{dev:true,who:c.who}:{}});
+    if(r&&r.filled<EXP){var out=[];for(var i=0;i<n;i++)out.push(i===r.my?{src:r.first,me:1}:i<r.filled?{dev:true,glow:glowAt(r.pk,i)}:{});return out}
     var id=r?r.k:'~'+tag.slice(1);if(!r&&!PASTR[id])return thumbs(tag,n);
     return devRoll(id).ph.slice(0,n).map(function(p){return {src:p.c.src,flip:p.c.flip,pos:p.c.pos,me:p.me?1:0}})}
-  function shots(D,n){return D.ph.slice(0,n).map(function(p){return {src:p.c.src,flip:p.c.flip,pos:p.c.pos,z:p.c.z,me:p.me?1:0}})}
 
   /* meeting again: how many rolls you have now shared with someone.
      a roll you join raises a notice for everyone on it you have shared two or more rolls with, this one included */
@@ -952,21 +1151,23 @@ function App(root,start,PHASE){
       for(var q=0;q<j;q++)if(rs[q].crew.indexOf(nm)>=0)n++;
       if(n>=2)out.push({nm:nm,n:n,tag:r.tag})});
     return out}
-  function remet(){var out=[];rolls().forEach(function(r){r.crew.forEach(function(nm){if(out.indexOf(nm)<0&&sharedN(nm)>=2)out.push(nm)})});return out}
+  // on an open roll: the person you have already shared the most rolls with (two or more), shown before you join
+  function metOf(o){var best=null;o.crew.forEach(function(nm){var n=sharedN(nm);if(n>=2&&(!best||n>best.n))best={nm:nm,n:n}});return best}
   function pushMeets(ms,at){ms.slice().reverse().forEach(function(m){s.noti.unshift({t:'meet',who:m.nm,n:m.n,roll:m.tag,at:at,d:0})});if(ms.length)s.notiNew=true}
   function toastMeets(ms){if(!ms.length)return;var m=ms.slice().sort(function(a,b){return b.n-a.n})[0];
     toast(m.nm+'님과 '+ord(m.n)+' 같은 롤이에요',m.tag+' 롤'+(ms.length>1?' · 다시 만난 사람 '+ms.length+'명':''),m.nm)}
   function canPoke(nm){return s.poked[nm]!==todayKey()}
+  // the photo a conversation started from: the one you poked from, else their frame on a roll you both developed
+  function fromOf(nm){if(s.from[nm])return s.from[nm];var out=null;
+    sharedTags(nm).forEach(function(t){if(out)return;var k=t.slice(1),r=rollOf(k),id=r&&r.filled>=EXP?r.k:PASTR['~'+k]?'~'+k:null;if(!id)return;
+      devRoll(id).ph.forEach(function(p){if(!out&&p.who===nm)out={id:id,i:p.i}})});
+    return out}
   function seedNoti(meets){
-    var D=devRoll('~바다'),mine=D.ph.filter(function(p){return p.me}),cp=mine.filter(function(p){return p.cm.length})[0],lp=mine[0];
-    var out=[{t:'poke',who:'느린셔터',at:'2분 전'}];
+    var out=[{t:'poke',who:'흐린날',roll:'#바다',at:'2분 전'}];
     meets.forEach(function(m){out.push({t:'meet',who:m.nm,n:m.n,roll:m.tag,at:'1시간 전'})});
-    out.push({t:'req',who:'흐린날',at:'3시간 전'});
-    if(cp){var c=cp.cm[0];out.push({t:'cmt',who:c.who,text:c.t,ph:cp.i,k:'~바다',at:c.at})}
-    out.push({t:'like',who:'비냄새',n:lp.likes-1,ph:lp.i,k:'~바다',at:'어제'});
-    out.push({t:'req',who:'비냄새',at:'어제'});
-    out.push({t:'dev',roll:'#바다',k:'~바다',at:'2일 전'});
-    var RANK={'방금':0,'2분 전':1,'3분 전':2,'12분 전':3,'1시간 전':4,'3시간 전':5,'어제':6,'2일 전':7};
+    out.push({t:'mate',who:'밤의산책',at:'어제'});
+    out.push({t:'dev',roll:'#바다',k:'~바다',n:10,at:'2일 전'});
+    var RANK={'방금':0,'2분 전':1,'1시간 전':4,'어제':6,'2일 전':7};
     out.forEach(function(n,i){n.o=i});out.sort(function(a,b){return (RANK[a.at]-RANK[b.at])||(a.o-b.o)});
     out.forEach(function(n){n.d=RANK[n.at]>=6?1:0});
     return out}
@@ -976,25 +1177,32 @@ function App(root,start,PHASE){
   if(start==='ob1')s.screen='ob1';
   if(start==='ob2'){s.screen='ob2';s.nick='창가의오후';s.avatar=5;s.kws=['노을'];s.lastKw='노을'}
   if(start==='ob3'){s.screen='ob3';withDemo()}
-  if(['home','roll','mine','pub','photo','user','noti','mates','chat'].indexOf(start)>=0){
+  if(['home','roll','join','shut','mine','pub','user','noti','mates','chat'].indexOf(start)>=0){
     withDemo();DEMO.forEach(function(k){s.cuts[k]=IMG[k]});s.screen='home';
     var ms=[];rolls().forEach(function(r,j){ms=ms.concat(meetsAt(j))});s.noti=seedNoti(ms);
   } else s.noti=seedNoti([]);
-  if(start==='roll')s.screen='roll';
+  var HOME={screen:'home',tab:'home',y:0};
+  if(start==='roll'){s.hist=[HOME];s.screen='roll';s.rv={k:'open',i:0}}
+  if(start==='join'){s.join=1;s.pick='카페'}
+  if(start==='shut'){s.hist=[HOME];s.screen='roll';s.rv={k:'lock',i:0}}
   if(start==='mine')s.tab='mine';
-  if(start==='pub'||start==='photo'||start==='user'){s.tab='mine';s.hist=[{screen:'home',tab:'mine',y:0}];s.screen='pub';
-    if(start==='photo'){s.hist.push({screen:'pub',tab:'mine',y:0});s.screen='photo';s.ph=2}
-    if(start==='user')s.user='파도소리'}
-  if(start==='noti'){s.hist=[{screen:'home',tab:'home',y:0}];s.screen='noti';s.notiNew=false}
+  if(start==='pub'||start==='user'){s.tab='mine';s.hist=[{screen:'home',tab:'mine',y:0}];s.screen='roll';s.rv={k:'done',id:'~바다'};
+    if(start==='user'){var f0=0;devRoll('~바다').ph.forEach(function(p){if(p.who==='흐린날')f0=p.i});s.user='흐린날';s.ufrom={id:'~바다',i:f0}}}
+  if(start==='noti'){s.hist=[HOME];s.screen='noti';s.notiNew=false}
   if(start==='mates')s.tab='mates';
   if(start==='chat'){s.tab='mates';s.hist=[{screen:'home',tab:'mates',y:0}];s.screen='chat';s.chat='느린셔터';s.unread['느린셔터']=0}
 
   function set(p){for(var k in p)s[k]=p[k];render()}
   function bodyY(){var b=root.querySelector('.body');return b?b.scrollTop:0}
   // pushed screens remember where you were, scroll included
-  function go(p){s.hist.push({screen:s.screen,tab:s.tab,open:s.open,roll:s.roll,ph:s.ph,chat:s.chat,pubk:s.pubk,y:bodyY()});s.user=null;set(p)}
-  function pop(){var h=s.hist.pop();if(!h){set({screen:'home',open:null,user:null});return}
-    s.restoreY=h.y;set({screen:h.screen,tab:h.tab,open:h.open==null?null:h.open,roll:h.roll||0,ph:h.ph||0,chat:h.chat||null,pubk:h.pubk||s.pubk,user:null})}
+  function go(p){s.hist.push({screen:s.screen,tab:s.tab,rv:s.rv,chat:s.chat,y:bodyY()});s.user=null;s.ufrom=null;if(p.screen==='roll')s.coilOpen=false;set(p)}
+  function pop(){clearTimeout(coilT);var h=s.hist.pop();if(!h){set({screen:'home',rv:null,user:null});return}
+    s.restoreY=h.y;if(h.screen==='roll')s.coilOpen=true;set({screen:h.screen,tab:h.tab,rv:h.rv||null,chat:h.chat||null,user:null,ufrom:null})}
+  // leaving a roll winds the film back into its coil first
+  function closeRoll(){var v=root.querySelector('.vw');clearTimeout(coilT);
+    if(!v||RM||!v.classList.contains('open')){pop();return}
+    var t=(+v.getAttribute('data-n')||EXP)*55+200;v.style.setProperty('--T',t+'ms');v.classList.remove('open');v.classList.add('closing');
+    coilT=setTimeout(pop,Math.round(t*.8))}
 
   /* toast: a paper slip that drops in under the status bar */
   function vToast(){var t=s.toast;if(!t)return '';
@@ -1003,7 +1211,12 @@ function App(root,start,PHASE){
     var old=root.querySelector('.toast');if(old)old.parentNode.removeChild(old);root.insertAdjacentHTML('beforeend',vToast());s.toast.fresh=false;
     tt=setTimeout(function(){s.toast=null;var el=root.querySelector('.toast');if(el){el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},450)}},3200)}
 
-  function poke(nm){if(!nm||!canPoke(nm))return;s.poked[nm]=todayKey();render();toast(nm+'님을 찔렀어요','찌르기는 하루에 한 번이에요',nm)}
+  /* poking: only someone you have shared two or more rolls with, once a day.
+     when both of you have poked, you are film mates and the chat opens */
+  function poke(nm){if(!nm||!canPoke(nm)||sharedN(nm)<2)return;var p=P(nm);if(p.mate==='yes')return;s.poked[nm]=todayKey();
+    if(s.ufrom&&s.user===nm)s.from[nm]=s.ufrom;
+    if(p.mate==='in'){p.mate='yes';if(!s.chats[nm])s.chats[nm]=[];render();toast(nm+'님과 서로 찔렀어요','이제 필름메이트예요 · 대화를 시작해 보세요',nm)}
+    else{p.mate='out';render();toast(nm+'님을 찔렀어요',nm+'님도 찌르면 대화가 열려요',nm)}}
   function sendMsg(){var t=s.draft.trim(),nm=s.chat;if(!t||!nm)return;
     (s.chats[nm]=s.chats[nm]||[]).push({me:1,t:t,at:clock(),day:0});s.draft='';s.lastMsg=true;s.toBottom=true;s.focusIn='msg';render();
     // a scripted reply, so the prototype reads like a conversation
@@ -1014,8 +1227,13 @@ function App(root,start,PHASE){
   function typingHere(){var a=document.activeElement;return !!(a&&root.contains(a)&&a.getAttribute&&a.getAttribute('data-in'))}
   function refreshThread(){var th=root.querySelector('.thread'),b=root.querySelector('.body');if(!th){if(!typingHere())render();return}
     th.innerHTML=threadHtml();s.lastMsg=false;if(b)b.scrollTop=b.scrollHeight}
-  function sendCmt(){var t=s.cdraft.trim();if(!t)return;var p=devRoll(s.pubk).ph[s.ph];if(!p)return;
-    (s.cmts[p.id]=s.cmts[p.id]||[]).push({who:'',t:t,at:'방금'});s.cdraft='';s.lastCm=p.id;s.toBottom=true;s.focusIn='cmt';render()}
+  /* putting a photo in: one per person per roll. the last frame develops the roll on the spot */
+  function pickSrc(){return !s.pick?'':IMG[s.pick]||s.pick}
+  function confirmJoin(){var oi=s.join,o=OPEN[oi],src=pickSrc();if(!o||!src)return;
+    s.joined.push({i:oi,first:src});var rs=rolls(),j=rs.length-1,r=rs[j],ms=meetsAt(j);pushMeets(ms,'방금');s.join=null;s.pick=null;s.guide=false;
+    if(r.filled>=EXP){s.newDev=true;s.noti.unshift({t:'dev',roll:r.tag,k:r.k,n:EXP,at:'방금',d:0});s.notiNew=true;render();toast(r.tag+' 롤이 현상됐어요','10컷이 모였어요 · 내 필름에서 볼 수 있어요')}
+    else{render();if(ms.length)toastMeets(ms);else toast(o.tag+' 롤에 넣었어요','현상되면 알려 드릴게요')}}
+
 
   /* every photo screen cycles through the team's photos, starting from its own;
      the board's phones are offset so they do not all change together. the login strip follows its photos */
@@ -1044,7 +1262,7 @@ function App(root,start,PHASE){
       '<p class="lead">모르는 사람과 한 롤을 채우는 일.</p>'+
       vReel()+
       '<div class="lg-btns"><button class="pri" data-a="openSheet">카카오로 시작하기</button>'+
-      '<div class="row"><button class="sec" data-a="openSheet">Apple로 계속</button><button class="sec" data-a="openSheet">Google로 계속</button></div></div>'+
+      '<button class="sec" data-a="openSheet">Google로 계속하기</button></div>'+
     '</div>';
   }
   function vSheet(){
@@ -1057,24 +1275,23 @@ function App(root,start,PHASE){
       '<button class="chk all" data-a="toggleAll">'+box(all)+'<span>모두 동의하기</span></button>'+
       TERMS.map(function(t){var on=!!s.agree[t.key];return '<div class="term"><button class="chk" data-a="toggle" data-v="'+t.key+'">'+box(on)+
         '<span class="req">'+(t.req?'필수':'선택')+'</span><span>'+t.label+'</span></button><a href="#" onclick="return false">보기</a></div>'}).join('')+
+      '<p class="tnote">내 사진은 같은 롤에 참여한 사람끼리만 봐요. 단, 롤의 첫 사진은 흐린 표지가 되어 롤 밖에서도 흐리게 보여요. 올릴 때 위치정보는 자동으로 지워요.</p>'+
       '<button class="cta" data-a="agree"'+(ok?'':' disabled')+'>동의하고 계속</button></div>';
   }
   function obHead(n){return '<div class="obh"><div class="row"><button class="back" data-a="back" aria-label="이전">'+svg(I.back,22,1.5)+'</button>'+
     '<span class="mono" style="font-size:11px;color:var(--mut)"><span style="color:var(--fg)">0'+n+'</span> / 03</span></div><div class="prog"><i style="width:'+(n/3*100).toFixed(1)+'%"></i></div></div>'}
   function vOb1(){
     var len=Array.from(s.nick).length,ok=len>=2&&len<=10,big;
-    if(s.photo)big='<img src="'+s.photo+'" alt="">';
-    else if(s.avatar>=0)big='<span style="color:#0B0B0C">'+svg(AV[s.avatar],44,1.2)+'</span>';
-    else big=svg(I.plus,22,1.3);
-    var meCell=s.photo?{src:s.photo,me:1}:(s.avatar>=0?{mk:s.avatar}:{});
+    big='<span style="color:#0B0B0C">'+svg(AV[s.avatar>=0?s.avatar:5],44,1.2)+'</span>';
+    var meCell=s.avatar>=0?{mk:s.avatar}:{};
     var edge='<span data-edge'+(s.nick?'':' class="eph"')+'>'+esc(s.nick||'창가의오후')+'</span><span>FM 400 ▸ 01</span>';
     return '<div class="scr">'+sbar()+obHead(1)+'<div class="ob"><h1 class="h1">필름에 남길 이름.</h1>'+
       '<div class="field"><label class="hid" for="nick-'+root.id+'">닉네임</label><input id="nick-'+root.id+'" data-in="nick" value="'+esc(s.nick)+'" placeholder="창가의오후" autocomplete="off" maxlength="20">'+
       '<div class="hint"><span></span><span class="mono" data-count style="color:'+(ok?'var(--fg)':'var(--mut)')+'">'+len+' / 10</span></div></div>'+
-      '<div class="avs"><label class="big'+(s.photo||s.avatar>=0?' set':'')+'" style="'+(!s.photo&&s.avatar>=0?'background:var(--grain),var(--paper)':'')+'"><input type="file" accept="image/*" class="hid" data-file="profile" aria-label="프로필 사진 올리기">'+big+'</label>'+
+      '<div class="avs"><span class="big set" style="cursor:default;background:var(--grain),var(--paper)" aria-hidden="true">'+big+'</span>'+
       '<div class="avrow">'+
-      AV.slice(0,6).map(function(a,i){var on=!s.photo&&s.avatar===i;return '<button class="av'+(on?' on':'')+'" data-a="avatar" data-v="'+i+'" aria-label="'+AVN[i]+'" aria-pressed="'+on+'">'+svg(a,20,1.3)+'</button>'}).join('')+
-      '</div></div>'+
+      AV.slice(0,6).map(function(a,i){var on=s.avatar===i;return '<button class="av'+(on?' on':'')+'" data-a="avatar" data-v="'+i+'" aria-label="'+AVN[i]+'" aria-pressed="'+on+'">'+svg(a,20,1.3)+'</button>'}).join('')+
+      '</div><p class="sub" style="margin:10px 0 0">사진 대신 마크로 보여요</p></div>'+
       '<div class="namefilm">'+strip('#밤거리',[meCell,{dev:true,who:1},{dev:true,who:2},{dev:true,who:4}],'01','height:80px',null,edge)+'</div></div>'+
       '<button class="cta" data-a="go" data-v="ob2" data-cta'+(ok?'':' disabled')+'>다음</button></div>';
   }
@@ -1091,229 +1308,204 @@ function App(root,start,PHASE){
   function vOb3(){
     var all=s.kws.length&&s.kws.every(function(k){return s.cuts[k]});
     return '<div class="scr">'+sbar()+obHead(3)+'<div class="ob"><h1 class="h1">첫 컷을 넣어주세요.</h1>'+
-      '<p class="sub">얼굴만 빼고, 무엇이든.</p><div class="cuts">'+
+      '<p class="sub">얼굴만 빼고, 무엇이든. 위치정보는 지우고 올려요.</p><div class="cuts">'+
       s.kws.map(function(k,i){var m=mstat(k).filled,n=s.cuts[k]?m:m-1,cr=crewOf(k);
         var me=s.cuts[k]?{src:s.cuts[k],me:1,drop:(s.lastCut===k||s.lastCut==='*'),o:i}:{up:k};
         return '<div class="cutrow"><div class="t"><span>'+k+'</span><span class="mono" style="font-size:10px;color:var(--mut);font-weight:400">'+pad2(n)+' / '+EXP+'</span></div>'+
-        strip('#'+k,[me,{dev:true,who:P(cr[0]).mk},{dev:true,who:P(cr[1%cr.length]).mk},{dev:true,who:P(cr[2%cr.length]).mk}],'0'+(i+1))+'</div>'}).join('')+
+        strip('#'+k,[me,{dev:true,glow:glowAt(k,1)},{dev:true,glow:glowAt(k,2)},{dev:true,glow:glowAt(k,3)}],'0'+(i+1))+'</div>'}).join('')+
       '</div></div><button class="linkbtn" data-a="samples">예시로 채우기</button>'+
       '<button class="cta" data-a="load"'+(all?'':' disabled')+'>필름 넣기</button></div>';
   }
   function vWind(){
     return '<div class="scr dark wind">'+sbar(true)+rolls().map(function(r,i){var cr=r.crew;
-      return strip(r.tag,[{src:r.first,me:1},{dev:true,who:P(cr[0]).mk,o:i+1},{dev:true,who:P(cr[1%cr.length]).mk,o:i+2},{dev:true,who:P(cr[2%cr.length]).mk,o:i+3}],r.no,'animation-delay:'+(i*.3)+'s')}).join('')+
+      return strip(r.tag,[{src:r.first,me:1},{dev:true,glow:glowAt(r.pk,1),o:i+1},{dev:true,glow:glowAt(r.pk,2),o:i+2},{dev:true,glow:glowAt(r.pk,3),o:i+3}],r.no,'animation-delay:'+(i*.3)+'s')}).join('')+
       '<div class="cap2"><b style="font-size:16px;font-weight:500">필름을 감고 있어요</b><span class="mono" style="font-size:10px;color:#C9A46A;letter-spacing:.14em">'+s.kws.length+' ROLLS · '+EXP+' EXP</span></div></div>';
   }
+  /* ---------- after onboarding: the photo-card design (E2) ---------- */
   function tabs(){
     var news=Object.keys(s.ppl).some(function(n){return s.ppl[n].mate==='in'})||Object.keys(s.unread).some(function(n){return s.unread[n]>0});
-    return '<nav class="tabs">'+[['home','홈'],['mates','필름메이트'],['mine','내 필름']].map(function(t){var on=s.tab===t[0],dot=(t[0]==='mine'&&s.newDev)||(t[0]==='mates'&&news);
-      return '<button class="tab'+(on?' on':'')+'" data-a="tab" data-v="'+t[0]+'"'+(on?' aria-current="page"':'')+'>'+svg(I[t[0]],22,on?1.6:1.3)+t[1]+
-        (dot?'<i class="nd"></i><span class="hid">'+(t[0]==='mine'?'새로 공개됨':'새 소식')+'</span>':'')+'</button>'}).join('')+'</nav>'}
-  function rcard(tag,cells,title,meta,pct,act){
-    var st=strip(tag,cells,null,'',true);
-    return '<'+(act?'button':'div')+' class="rcard"'+(act||'')+'>'+st+
-      (pct!=null?'<span class="pbar"><i style="width:'+pct+'%"></i></span>':'')+
-      '<span class="ti"><b>'+esc(title)+'</b><span>'+esc(meta)+'</span></span></'+(act?'button':'div')+'>';
-  }
-  function mark(n,me,sz){var bg=me?'#F2EBDD':'#443D34',fg=me?'#0B0B0C':'#F2EBDD';
-    return '<i style="background:'+bg+';color:'+fg+'">'+svg(AV[n],sz||16,1.3)+'</i>'}
-  // a mark you can tap to open that person
-  function markBtn(nm,sz){return '<i role="button" tabindex="0" data-a="user" data-v="'+esc(nm)+'" aria-label="'+esc(nm)+'" style="background:#443D34;color:#F2EBDD">'+svg(AV[P(nm).mk],sz||16,1.3)+'</i>'}
-  function crewRow(names,noMe){var shown=names.slice(0,5);
-    return '<span class="faces">'+(noMe?'':mark(myMk(),true,13))+shown.map(function(nm){return markBtn(nm,13)}).join('')+'</span>'+(names.length>5?'<span class="mono">+'+(names.length-5)+'</span>':'')}
-  function topRow(){var d=new Date(),today=d.getFullYear()+'. '+pad2(d.getMonth()+1)+'. '+pad2(d.getDate());
-    return '<div class="top"><span class="mono" style="font-size:11px;color:var(--mut)">'+today+'</span><button class="bell" data-a="noti" aria-label="알림'+(s.notiNew?' · 새 알림':'')+'">'+svg(I.bell,22,1.4)+(s.notiNew?'<i class="nd"></i>':'')+'</button></div>'}
-  function nav(lb,right){return '<div class="rd-nav"><button class="back" data-a="pop" aria-label="뒤로">'+svg(I.back,22,1.5)+'</button><span class="lbl mono">'+lb+'</span>'+(right||'<span style="width:40px"></span>')+'</div>'}
-  function secH(t,n){return '<div class="sec-h"><div><h2>'+t+(n!=null?'<span class="cnt">'+n+'</span>':'')+'</h2></div></div>'}
-  function openList(){
-    var rs=rolls(),list=OPEN.map(function(o,i){return {o:o,i:i}}).filter(function(x){return s.cat==='전체'||x.o.cat===s.cat});
-    return '<div class="cats noscroll" data-sx="cats"><div class="cats-in">'+CATS.map(function(c){var on=c===s.cat;return '<button class="cat'+(on?' on':'')+'" data-a="cat" data-v="'+c+'" aria-pressed="'+on+'">'+c+'</button>'}).join('')+'</div></div>'+
-      '<div class="rlist">'+(list.length?list.map(function(x){
-        var o=x.o,mi=-1;rs.forEach(function(r,j){if(r.tag===o.tag)mi=j});
-        var mine=mi>=0,f=mine?rs[mi].filled:o.filled,dev=Math.min(4,Math.max(1,Math.round(f/EXP*4))),cells=[];
-        for(var j=0;j<4;j++)cells.push(j<dev?{dev:true,who:P(o.crew[j%o.crew.length]).mk}:{});
-        if(mine)cells[0]={src:rs[mi].first,me:1};
-        if(f>=EXP)cells=shots(devRoll(rs[mi].k),4);
-        var meta=f>=EXP?'참여 중 · 공개됨':(mine?'참여 중 · ':'')+f+' / '+EXP+' · '+(mine?rs[mi].days:o.days)+'일 남음';
-        return rcard(o.tag,cells,o.title,meta,null,mine?' data-a="roll" data-v="'+mi+'"':' data-a="openRoll" data-v="'+x.i+'"');
-      }).join(''):'<div class="empty-note">아직 열린 롤이 없어요</div>')+'</div>';
-  }
-  function vMain(){
-    var rs=rolls(),rm=remet();
-    return '<div class="pad">'+topRow()+'<h1 class="home-title">'+esc(s.nick||'나')+'님의 필름</h1></div>'+
-      '<div class="sec-h"><div><h2>내가 채우는 롤</h2></div></div>'+
-      '<div class="rlist">'+rs.map(function(r,i){
-        var dev=Math.min(3,Math.max(1,Math.round(r.filled/EXP*4))),cells=[{src:r.first,me:1}];
-        for(var j=1;j<4;j++)cells.push(j<=dev?{dev:true,who:P(r.crew[(j-1)%r.crew.length]).mk}:{});
-        var full=r.filled>=EXP;if(full)cells=shots(devRoll(r.k),4);
-        return rcard(r.tag,cells,r.k+' 롤',r.filled+' / '+EXP+' · '+(full?'공개됨':r.people+'명'),(r.filled/EXP*100).toFixed(1),' data-a="roll" data-v="'+i+'"');
-      }).join('')+'</div>'+
-      (rm.length?'<button class="meet" data-a="noti"><span class="faces">'+rm.slice(0,3).map(function(nm){return mark(P(nm).mk)}).join('')+'</span>'+
-        '<span class="tx"><b>다시 만난 '+rm.length+'명</b><span>'+rm.slice(0,2).map(esc).join(' · ')+' · 같은 롤 두 번 이상</span></span>'+svg(I.chev,16,1.4)+'</button>':'')+
-      '<div class="sec-h"><div><h2>열려 있는 롤</h2></div></div>'+openList();
-  }
-  function logRow(id){var D=devRoll(id),pe=PASTR[id],off=pe?pe.off:0;
-    return '<button class="lr" data-a="pub" data-v="'+esc(id)+'" aria-label="'+esc(D.tag)+' 공개된 롤 보기"><span class="mono">'+md(off)+'</span>'+
-      strip(D.tag,shots(D,6),D.no,'height:64px;--ds:&quot;'+dstamp(off)+'&quot;')+'</button>'}
-  function vMine(){
-    var D=devRoll(s.devs[0]),k=D.k,tl=0,tc=0,play=s.playDev;D.ph.forEach(function(p){tl+=p.likes;tc+=p.cm.length});
-    // the develop plays when you arrive (or tap it); a redraw leaves the prints as they are
-    var cells=D.ph.map(function(p,i){var col=i%5,row=Math.floor(i/5);
-      return p.me?Object.assign({},p.c,{me:1}):Object.assign({},p.c,play?{rv:1,who:P(p.who).mk,by:P(p.who).mk,d:(.5+col*.3+row*.12).toFixed(2)}:{by:P(p.who).mk})});
-    // one card per person, your own first frame second
-    var seen={},pick=[];D.ph.forEach(function(p){var key=p.who||'~me';if(!seen[key]){seen[key]=1;pick.push(p)}});
-    var mi=-1;pick.forEach(function(p,i){if(p.me)mi=i});if(mi>1){pick.splice(1,0,pick.splice(mi,1)[0])}
-    var cards=pick.map(function(p){return '<button class="rc" style="width:200px" data-a="photo" data-v="'+p.i+'" data-k="'+esc(D.id)+'"><span class="ph" style="height:250px"><img src="'+p.c.src+'" alt="" style="'+imgStyle(p.c)+'">'+
-      '<span class="tg">'+(p.me?'<i class="me-i"></i>':svg(AV[P(p.who).mk],12,1.5))+nameOf(p.who)+'</span>'+
-      '<span class="ct">'+svg(I.heart,12,1.6)+p.likes+'<i></i>'+svg(I.cmt,12,1.6)+p.cm.length+'</span></span></button>'}).join('');
-    var older=s.devs.slice(1).concat(['~OOTD','~공연','~밤거리','~골목'].filter(function(x){return s.devs.indexOf(x)<0}));
-    return '<div class="pad"><div class="dvh-top"><span class="mono">'+D.date+'</span><span class="mono amb-t">'+EXP+' / '+EXP+' · 공개</span></div>'+
-        '<h1 class="home-title" style="margin-top:6px"><span style="font-family:var(--kr)">'+D.people+'</span>명이 본 '+esc(k)+'.</h1></div>'+
-      '<button class="dvh'+(play?' rv-go':'')+'" data-a="replay" aria-label="현상 다시 보기">'+[0,1].map(function(r){return strip(D.tag,cells.slice(r*5,r*5+5),pad2(r*5+1),'height:118px;background-size:200% auto;background-position:'+(r*60)+'% 50%')}).join('')+(play?'<i class="sweep"></i>':'')+'</button>'+
-      '<div class="dvh-bot'+(play?'':' still')+'">'+crewRow(D.names)+'</div>'+
-      '<div class="hs noscroll dvcards'+(play?'':' still')+'" data-sx="cards"><div class="hs-in">'+cards+'</div></div>'+
-      '<button class="publink" data-a="pub" data-v="'+esc(D.id)+'"><span>공개된 롤 보기</span><span class="mono">좋아요 '+tl+' · 댓글 '+tc+'</span>'+svg(I.chev,16,1.4)+'</button>'+
-      '<div class="sec-h"><div><h2>지난 필름</h2></div></div>'+
-      '<div class="log">'+older.map(logRow).join('')+'</div>';
-  }
+    return '<nav class="etabs" aria-label="하단 탭">'+[['home','홈',I.home],['mates','필름메이트',I.mates],['mine','내 필름',AV[3]]].map(function(t){var on=s.tab===t[0],dot=(t[0]==='mine'&&s.newDev)||(t[0]==='mates'&&news);
+      return '<button class="etab'+(on?' on':'')+'" data-a="tab" data-v="'+t[0]+'"'+(on?' aria-current="page"':'')+'>'+svg(t[2],22,1.5)+'<span>'+t[1]+'</span>'+
+        (dot?'<i class="nd"></i><span class="hid">'+(t[0]==='mine'?'방금 현상됨':'새 소식')+'</span>':'')+'</button>'}).join('')+'</nav>'}
+  function ehead(extra){return '<header class="eh"><span class="elogo" aria-hidden="true"><span class="lf">f</span>illmine</span><div class="eh-r">'+(extra||'')+
+    '<button class="ebtn" data-a="noti" aria-label="알림'+(s.notiNew?' · 새 알림':'')+'">'+svg(I.bell,22,1.5)+(s.notiNew?'<i class="nd"></i>':'')+'</button></div></header>'}
+  function ebar(label){return '<div class="vw-bar"><button class="ebtn" data-a="pop" aria-label="뒤로">'+svg(I.back,22,1.5)+'</button><span class="vw-tag mono">'+label+'</span></div>'}
 
-  /* 필름메이트: requests you got, requests you sent, then your mates (tap one to talk) */
+  /* one photo card per roll: the fogged first photo, its tag, the time left, and the film edge */
+  function card(d){
+    return '<article class="ecard">'+
+      '<button class="ec-hit" data-a="view" data-v="'+esc(d.v)+'" aria-label="'+esc(d.aria)+'">'+
+        (d.cover?'<img class="ec-cv" src="'+d.cover+'" alt=""><span class="ec-haze"></span>':'<span class="ec-none"><span class="ec-dash"></span>첫 사진이 이 롤의 표지가 돼요</span>')+
+        '<span class="ec-shade"></span></button>'+
+      '<div class="ec-top" aria-hidden="true"><span class="ec-tag mono">'+esc(d.tag)+'</span><span class="ec-chip'+(d.hot?' hot':'')+'">'+svg(d.lock?LOCK:CLOCK,13,1.8)+esc(d.chip)+'</span></div>'+
+      (d.met?'<span class="ec-met" aria-hidden="true">'+pmark(d.met,20)+esc(d.met)+'님 · 다시 만남</span>':'')+
+      (d.note?'<span class="ec-note" aria-hidden="true">'+esc(d.note)+'</span>':'')+
+      edge(d.pk,d.filled,d.my)+
+      (d.join!=null?'<button class="ec-plus" data-a="join" data-v="'+d.join+'" aria-label="'+esc(d.tag)+' 롤에 사진 넣기">'+svg(I.plus,22,1.8)+'</button>':'')+
+    '</article>'}
+  function guide(){var dots='';for(var i=0;i<EXP;i++){var p=i<7?PAL[RING[i]][0]:'';dots+='<i'+(p?' style="background:'+p+';box-shadow:0 0 6px '+hexA(p,.85)+'"':'')+'></i>'}
+    return '<section class="eguide" aria-label="처음 오셨다면"><button class="ebtn eg-x" data-a="guideOff" aria-label="안내 닫기">'+svg(XX,16,1.6)+'</button><ol>'+
+      '<li><span class="gi g1">'+svg(I.plus,18,1.6)+'</span>한 장 넣기</li>'+
+      '<li><span class="gi g2">'+dots+'</span>10장이 모이면</li>'+
+      '<li><span class="gi g3"><img src="'+IMG['노을']+'" alt=""><img src="'+IMG['창밖']+'" alt=""><img src="'+IMG['하늘']+'" alt=""></span>함께 현상</li></ol></section>'}
+  function vMain(){
+    var rs=rolls(),taken={};rs.forEach(function(r){taken[r.tag]=1});
+    var mine=rs.filter(function(r){return r.filled<EXP}).sort(function(a,b){return hv(a.hours)-hv(b.hours)});
+    var op=OPEN.map(function(o,i){return {o:o,i:i}}).filter(function(x){return !taken[x.o.tag]}).sort(function(a,b){return hv(a.o.hours)-hv(b.o.hours)});
+    return '<h1 class="hid">홈</h1>'+(s.guide?guide():'')+
+      (mine.length?'<h2 class="eh2">채우는 중</h2>'+mine.map(function(r){var last=r.filled===EXP-1;
+        return card({v:'mine:'+r.k,tag:r.tag,cover:coverOf(r),pk:r.pk,filled:r.filled,my:r.my,hot:last||r.hours<=3,chip:last?'1칸 남음':leftTxt(r.hours),
+          aria:r.tag+' '+r.title+', 10칸 중 '+r.filled+'칸 참, 내 사진 있음, '+leftTxt(r.hours)})}).join(''):'')+
+      '<h2 class="eh2">참여하기</h2>'+op.map(function(x){var o=x.o,last=o.filled===EXP-1,m=metOf(o);
+        return card({v:'open:'+x.i,tag:o.tag,cover:openCover(o),pk:o.img,filled:o.filled,my:-1,hot:last||(o.hours!=null&&o.hours<=3),
+          chip:last?'1칸 남음':o.hours==null?'새 롤':leftTxt(o.hours),met:m&&m.nm,join:x.i,
+          aria:o.tag+' '+o.title+', 10칸 중 '+o.filled+'칸 참'+(last?', 마지막 한 칸':'')+', '+leftTxt(o.hours)+(m?', '+m.nm+'님과 다시 만나요':'')})}).join('')+
+      '<h2 class="eh2">다 찬 롤<span>참여한 사람끼리만 봐요</span></h2>'+SHUT.map(function(x,i){
+        return card({v:'lock:'+i,tag:x.tag,cover:rollPhotos(x.img)[0].src,pk:x.img,filled:x.n,my:-1,chip:'현상됨 · '+x.at,lock:1,note:'참여하지 않아서 흐린 표지만 보여요',
+          aria:x.tag+' '+x.title+', '+x.n+'컷으로 현상됨, 참여하지 않아서 흐린 표지만 보여요'})}).join('')}
+
+  /* 내 필름: the rolls you were on that developed, sharp covers, by month */
+  function vMine(){
+    var groups=[],cur=null;
+    myDevs().forEach(function(id){var D=devRoll(id),m=monthOf(D.off);if(!cur||cur.m!==m){cur={m:m,items:[]};groups.push(cur)}cur.items.push(D)});
+    return '<h1 class="hid">내 필름</h1>'+groups.map(function(g){return '<section class="efs"><h2 class="ef-l mono">'+g.m+'</h2><div class="efg">'+g.items.map(function(D){var c=D.ph[0].c;
+        return '<button class="ef" data-a="view" data-v="done:'+esc(D.id)+'" data-q="'+esc(D.tag+' '+D.title)+'" aria-label="'+esc(D.tag+' '+D.title+', '+D.n+'컷, '+agoOf(D.off)+' 현상')+'">'+
+          '<img src="'+c.src+'" alt="" style="'+imgFlat(c)+'"><i class="ef-sh"></i><span class="ef-t mono">'+esc(D.tag)+'</span><span class="ef-n mono">'+D.n+'컷</span>'+(D.fresh?'<span class="ef-new">방금 현상</span>':'')+'</button>'}).join('')+'</div></section>'}).join('')+
+      '<p class="ef-none" hidden>맞는 롤이 없어요</p>'}
+
+  /* 필름메이트: who poked you, people you met again (two or more rolls), then your mates */
+  function who2(nm){var t=sharedTags(nm);return '<button class="pm" data-a="user" data-v="'+esc(nm)+'" aria-label="'+esc(nm)+' 보기">'+pmark(nm,40)+'</button>'+
+    '<span class="pt"><b>'+esc(nm)+'</b><span>같은 롤 '+sharedN(nm)+'번'+(t.length?' · '+t.slice(0,3).map(esc).join(' '):'')+'</span></span>'}
+  function pokeBtn(nm){var m=P(nm).mate;
+    if(m==='yes')return '<button class="mini" data-a="chat" data-v="'+esc(nm)+'">대화</button>';
+    if(sharedN(nm)<2)return '';
+    if(m==='in')return '<button class="mini pri" data-a="poke" data-v="'+esc(nm)+'">나도 찌르기</button>';
+    if(m==='out'||!canPoke(nm))return '<button class="mini" disabled>찔렀어요</button>';
+    return '<button class="mini pri" data-a="poke" data-v="'+esc(nm)+'">찌르기</button>'}
   function vMates(){
-    var names=Object.keys(s.ppl),by=function(m){return names.filter(function(n){return s.ppl[n].mate===m})},inc=by('in'),out=by('out'),mates=by('yes');
-    function sub(nm){var t=sharedTags(nm);return '같은 롤 '+sharedN(nm)+'번'+(t.length?' · '+t.slice(0,2).map(esc).join(' '):'')}
-    function who(nm){return '<button class="pm" data-a="user" data-v="'+esc(nm)+'" aria-label="'+esc(nm)+' 프로필">'+pmark(nm,40)+'</button><span class="pt"><b>'+esc(nm)+'</b><span>'+sub(nm)+'</span></span>'}
-    var h='<div class="pad">'+topRow()+'<h1 class="home-title">필름메이트</h1></div>';
-    if(inc.length)h+=secH('받은 신청',inc.length)+'<div class="plist">'+inc.map(function(nm){
-      return '<div class="prow">'+who(nm)+'<span class="pa"><button class="mini pri" data-a="accept" data-v="'+esc(nm)+'">수락</button><button class="mini" data-a="decline" data-v="'+esc(nm)+'">거절</button></span></div>'}).join('')+'</div>';
-    if(out.length)h+=secH('보낸 신청',out.length)+'<div class="plist">'+out.map(function(nm){
-      return '<div class="prow">'+who(nm)+'<span class="pa"><span class="mono wait">대기 중</span><button class="mini" data-a="cancelReq" data-v="'+esc(nm)+'">취소</button></span></div>'}).join('')+'</div>';
-    h+=secH('메이트',mates.length)+'<div class="plist">'+(mates.length?mates.map(function(nm){var th=s.chats[nm]||[],last=th[th.length-1],u=s.unread[nm];
+    var names=Object.keys(s.ppl),inc=names.filter(function(n){return s.ppl[n].mate==='in'}),
+      rec=names.filter(function(n){var m=s.ppl[n].mate;return (m===''||m==='out')&&sharedN(n)>=2}),
+      mates=names.filter(function(n){return s.ppl[n].mate==='yes'});
+    var h='<h1 class="e-title">필름메이트</h1><p class="e-sub">같은 롤에 두 번 이상 함께한 사람만 여기 떠요. 서로 찌르면 대화가 열려요.</p>';
+    if(inc.length)h+='<h2 class="eh2">나를 찌른 사람</h2><div class="plist">'+inc.map(function(nm){return '<div class="prow">'+who2(nm)+'<span class="pa">'+pokeBtn(nm)+'</span></div>'}).join('')+'</div>';
+    if(rec.length)h+='<h2 class="eh2">다시 만난 사람</h2><div class="plist">'+rec.map(function(nm){return '<div class="prow">'+who2(nm)+'<span class="pa">'+pokeBtn(nm)+'</span></div>'}).join('')+'</div>';
+    h+='<h2 class="eh2">메이트</h2><div class="plist">'+(mates.length?mates.map(function(nm){var th=s.chats[nm]||[],last=th[th.length-1],u=s.unread[nm];
       return '<button class="prow" data-a="chat" data-v="'+esc(nm)+'">'+pmark(nm,40)+'<span class="pt"><b>'+esc(nm)+'</b><span>'+(last?esc(last.t):'새 메이트 · 먼저 인사해 보세요')+'</span></span>'+
-        '<span class="pa mono">'+(last?(last.day?md(last.day):esc(last.at)):'')+(u?'<i class="ud"></i><span class="hid">읽지 않은 메시지</span>':'')+'</span></button>'}).join(''):'<div class="empty-note">같은 롤에서 만난 사람에게 메이트 신청을 보내보세요</div>')+'</div>';
-    return h;
-  }
+        '<span class="pa mono">'+(last?(last.day?md(last.day):esc(last.at)):'')+(u?'<i class="ud"></i><span class="hid">읽지 않은 메시지</span>':'')+'</span></button>'}).join(''):'<div class="empty-note">서로 찌른 사람이 여기 모여요</div>')+'</div>';
+    return h}
   function vHome(){
-    var body=s.tab==='mine'?vMine():s.tab==='mates'?vMates():vMain();
-    return '<div class="scr'+(s.tab==='mates'?' dark':'')+'">'+sbar()+'<div class="body noscroll">'+body+'</div>'+tabs()+'</div>';
-  }
+    var mine=s.tab==='mine',body=mine?vMine():s.tab==='mates'?vMates():vMain();
+    var extra=mine?'<button class="ebtn" data-a="search" aria-label="롤 찾기" aria-expanded="'+(!!s.search)+'">'+svg(SRCH,21,1.5)+'</button>':'';
+    return '<div class="scr e2">'+sbar()+ehead(extra)+
+      (mine&&s.search?'<label class="esrch">'+svg(SRCH,18,1.5)+'<input type="search" data-in="q" placeholder="키워드로 찾기" aria-label="키워드로 찾기" autocomplete="off"></label>':'')+
+      '<div class="body noscroll">'+body+'</div>'+tabs()+'</div>'}
+
+  /* ---------- a roll, full screen: the coil rolls down and lays the film out ----------
+     your roll while it fills: your cut sharp, the first cut fogged, the rest colour only.
+     an open roll: the same, without yours. a roll that developed without you: still only that.
+     a roll you were on that developed: every print, who took it, and a private heart */
+  function viewOf(rv){
+    if(!rv)return null;var fr=[],i;
+    if(rv.k==='mine'){var r=rollOf(rv.id);if(!r)return null;if(r.filled>=EXP)return viewOf({k:'done',id:r.k});var R=framesOf(r);
+      for(i=0;i<EXP;i++)fr.push(i===r.my?{k:'mine',src:r.first}:i<r.filled?{k:'hid',glow:glowAt(r.pk,i),haze:i===0?R[0].src:''}:{k:'emp'});
+      return {tag:r.tag,title:r.title,count:r.filled+'/'+EXP,status:'내 컷 포함 '+r.filled+'컷 · '+leftTxt(r.hours),cover:R[0].src,fog:1,frames:fr,
+        note:'현상 전에는 첫 사진만 흐리게, 나머지는 색만 보여요. 내 컷만 선명해요.'}}
+    if(rv.k==='open'){var o=OPEN[rv.i];if(!o)return null;var last=o.filled===EXP-1,c0=openCover(o);
+      for(i=0;i<EXP;i++)fr.push(i<o.filled?{k:'hid',glow:glowAt(o.img,i),haze:i===0?c0:''}:{k:'emp'});
+      return {tag:o.tag,title:o.title,count:o.filled+'/'+EXP,cover:c0,fog:1,frames:fr,met:metOf(o),coil:o.tag+' · '+pad2(o.filled)+'/'+EXP,
+        status:last?o.filled+'컷 모였어요 · 마지막 한 칸 · '+leftTxt(o.hours):o.filled?o.filled+'컷 모였어요 · '+leftTxt(o.hours):'첫 사진이 올라오면 24시간이 시작돼요',
+        note:o.filled?'현상 전에는 첫 사진만 흐리게, 나머지는 색만 보여요.':'',
+        join:{i:rv.i,last:last,label:last?'마지막 칸 채우기':'이 롤에 한 장 넣기',
+          note:last?'내 사진이 마지막 칸이에요. 넣는 순간 10컷이 함께 현상돼요.':o.filled?'한 장 넣으면, 현상될 때 이 롤의 사진을 모두 볼 수 있어요.':'첫 사진은 이 롤의 표지가 돼요. 롤 밖에서는 흐리게만 보여요.'}}}
+    if(rv.k==='lock'){var x=SHUT[rv.i];if(!x)return null;var c1=rollPhotos(x.img)[0].src;
+      for(i=0;i<x.n;i++)fr.push({k:'hid',glow:glowAt(x.img,i),haze:i===0?c1:''});
+      return {tag:x.tag,title:x.title,count:x.n+'컷',cover:c1,fog:1,frames:fr,coil:x.tag+' · 현상됨',status:devLine(x.n,x.at),amb:1,
+        note:'참여한 사람끼리만 보는 롤이에요. 참여하지 않았다면 현상된 뒤에도 채우는 동안처럼 흐린 첫 사진과 색만 보여요.'}}
+    var D=devRoll(rv.id);
+    D.ph.forEach(function(p){fr.push(p.me?{k:'mine',src:p.c.src,c:p.c}:{k:'ph',src:p.c.src,c:p.c,who:p.who,pid:p.id,liked:p.liked,i:p.i})});
+    return {tag:D.tag,title:D.title,count:D.n+'컷',cover:D.ph[0].c.src,fog:0,frames:fr,did:D.id,done:1,status:devLine(D.n,agoOf(D.off)),
+      note:'이 롤에 참여한 '+D.people+'명끼리만 봐요.'}}
   function vRoll(){
-    var pv=s.open!=null,o=pv?OPEN[s.open]:null,r;
-    if(pv)r={k:o.tag.slice(1),pk:o.img,tag:o.tag,no:'00',filled:o.filled,people:o.crew.length,days:o.days,added:[],crew:o.crew};
-    else r=rolls()[s.roll]||rolls()[0];
-    var left=EXP-r.filled,full=!left,pct=(r.filled/EXP*100).toFixed(1),cells,cta,line;
-    if(pv){
-      // an open roll you are not on: everyone's frames stay latent, the next frame waits for you
-      cells=[];for(var j=0;j<r.filled;j++)cells.push({dev:true,who:P(r.crew[j%r.crew.length]).mk});
-      var nx=cells.length;while(cells.length<EXP)cells.push({});if(nx<EXP)cells[nx].next=1;if(nx<EXP-1)cells[EXP-1].last=1;
-      cells.forEach(function(c,i){c.no=pad2(i+1)});
-    } else {
-      cells=cells10(r,true);
-      if(full){var DR=devRoll(r.k),play=s.playDev;cells=cells.map(function(c,i){var t={tap:i,tk:r.k};
-        return c.src?Object.assign({},c,t):Object.assign({},DR.ph[i].c,t,play?{no:c.no,rv:1,who:c.who,by:c.who,d:(.5+(i%5)*.3+Math.floor(i/5)*.12).toFixed(2)}:{no:c.no,by:c.who})})}
-    }
-    if(pv){cta='<label class="cta w"><input type="file" accept="image/*" class="hid" data-file="join" aria-label="한 컷 넣고 이 롤에 참여하기">한 컷 넣고 참여하기</label>';line=esc(o.title)+' · 참여하면 '+EXP+'컷이 찰 때 함께 공개돼요.'}
-    else if(left){cta='<label class="cta w"><input type="file" accept="image/*" class="hid" data-file="roll" aria-label="이 롤에 한 컷 넣기">한 컷 넣기</label>';line=EXP+'컷이 차면, 모두에게 한꺼번에 공개돼요.'}
-    else{cta='<button class="cta w" data-a="pub" data-v="'+esc(r.k)+'">공개된 롤 보기</button>';line='모두에게 공개됐어요. 사진을 눌러 좋아요와 댓글을 남겨보세요.'}
-    return '<div class="scr dark rd">'+sbar(true)+'<div class="body noscroll">'+
-      '<div class="rd-nav"><button class="back" data-a="pop" aria-label="뒤로">'+svg(I.back,22,1.5)+'</button><span class="lbl">'+(pv?'Open roll':'Roll ('+r.no+')')+'</span><button aria-label="공유" style="width:40px;height:40px;display:flex;align-items:center;justify-content:flex-end">'+svg(I.share,20,1.4)+'</button></div>'+
-      '<div class="pad"><h1>'+esc(r.k)+' 롤.<br>'+(full?'공개됐어요.':left+'컷 남았어요.')+'</h1></div>'+
-      '<div class="grid24 g5'+(full&&s.playDev?' rv-go':'')+'">'+cells.map(cellHtml).join('')+(full&&s.playDev?'<i class="sweep"></i>':'')+'</div>'+
-      '<div class="rd-meta"><span class="pbar"><i style="width:'+pct+'%"></i></span><span class="mono">'+pad2(r.filled)+' / '+EXP+'</span><span>'+r.people+'명 · '+(full?'공개됨':r.days+'일 남음')+'</span></div>'+
-      '<p class="rd-line">'+line+'</p>'+
-      '<div class="rd-faces">'+crewRow(r.crew,pv)+'</div>'+
-      '</div><div class="fade-b"></div>'+cta+'</div>';
-  }
-  /* the public roll: every frame with who took it, likes and comments */
-  function uploader(p,sz){var inner=pmark(p.who,sz)+'<span>'+nameOf(p.who)+'</span>';
-    return p.who?'<button class="who-b" data-a="user" data-v="'+esc(p.who)+'">'+inner+'</button>':'<span class="who-b">'+inner+'<span class="mine-tag mono">내 컷</span></span>'}
-  function likeBtn(p){return '<button class="act'+(p.liked?' on':'')+(s.lastLike===p.id?' pop':'')+'" data-a="like" data-v="'+p.i+'" aria-pressed="'+p.liked+'" aria-label="좋아요 '+p.likes+'개">'+svg(I.heart,21,1.4)+'<span>'+p.likes+'</span></button>'}
-  function print(D,p,big){return '<span class="pimg"><img src="'+p.c.src+'" alt="" style="'+imgStyle(p.c)+'"></span><span class="stamp">#'+esc(D.k)+' · NO. '+pad2(p.i+1)+'</span>'}
-  function vPub(){
-    var D=devRoll(s.pubk),tl=0,tc=0;D.ph.forEach(function(p){tl+=p.likes;tc+=p.cm.length});
-    return '<div class="scr dark soc">'+sbar()+'<div class="body noscroll">'+nav('Roll · 공개')+
-      '<div class="pad"><div class="dvh-top"><span class="mono">'+D.date+' 공개</span><span class="mono amb-t">'+EXP+' / '+EXP+'</span></div>'+
-      '<h1 class="home-title" style="margin-top:6px"><span style="font-family:var(--kr)">'+D.people+'</span>명이 본 '+esc(D.k)+'.</h1>'+
-      '<p class="psum mono">좋아요 '+tl+' · 댓글 '+tc+'</p></div>'+
-      '<div class="crewbar">'+crewRow(D.names)+'</div>'+
-      '<div class="feed">'+D.ph.map(function(p){var c0=p.cm[0];
-        return '<article class="fi"><div class="fh">'+uploader(p,30)+'<span class="mono">NO. '+pad2(p.i+1)+'</span></div>'+
-          '<button class="print" data-a="photo" data-v="'+p.i+'" aria-label="NO. '+pad2(p.i+1)+' 사진과 댓글 보기">'+print(D,p)+'</button>'+
-          '<div class="acts">'+likeBtn(p)+'<button class="act" data-a="photo" data-v="'+p.i+'" aria-label="댓글 '+p.cm.length+'개">'+svg(I.cmt,21,1.4)+'<span>'+p.cm.length+'</span></button></div>'+
-          (c0?'<p class="c1"><b>'+nameOf(c0.who)+'</b>'+esc(c0.t)+'</p>':'')+
-          (p.cm.length>1?'<button class="call" data-a="photo" data-v="'+p.i+'">댓글 '+p.cm.length+'개 모두 보기</button>':'')+
-        '</article>'}).join('')+'</div>'+
-    '</div></div>';
-  }
-  function compose(key,ph,val,act,label,aria){return '<div class="compose"><label class="hid" for="'+key+'-'+root.id+'">'+ph+'</label><input id="'+key+'-'+root.id+'" data-in="'+key+'" value="'+esc(val)+'" placeholder="'+ph+'" autocomplete="off" maxlength="200" enterkeyhint="send">'+
-    '<button class="send" data-a="'+act+'"'+(aria?' aria-label="'+aria+'"':'')+(val.trim()?'':' disabled')+'>'+label+'</button></div>'}
-  function vPhoto(){
-    var D=devRoll(s.pubk),p=D.ph[s.ph]||D.ph[0];
-    return '<div class="scr dark soc phs">'+sbar()+'<div class="body noscroll">'+nav('NO. '+pad2(p.i+1)+' · #'+esc(D.k))+
-      '<div class="pd"><div class="fh">'+uploader(p,32)+'<span class="mono">'+D.date+'</span></div>'+
-      '<div class="print">'+print(D,p,true)+'</div>'+
-      '<div class="acts">'+likeBtn(p)+'<span class="act" aria-hidden="true">'+svg(I.cmt,21,1.4)+'<span>'+p.cm.length+'</span></span></div></div>'+
-      '<div class="cmts">'+(p.cm.length?p.cm.map(function(c,j){
-        return '<div class="cm'+(j===p.cm.length-1&&s.lastCm===p.id?' new':'')+'">'+(c.who?'<button class="pm" data-a="user" data-v="'+esc(c.who)+'" aria-label="'+esc(c.who)+' 프로필">'+pmark(c.who,28)+'</button>':pmark('',28))+
-          '<p><b>'+nameOf(c.who)+'</b>'+esc(c.t)+'</p><span class="mono">'+esc(c.at)+'</span></div>'}).join(''):'<div class="empty-note">첫 댓글을 남겨보세요</div>')+'</div>'+
-    '</div>'+compose('cmt','댓글 달기',s.cdraft,'sendCmt','게시')+'</div>';
-  }
-  /* 알림: pokes, meeting someone again, mate requests, likes and comments, a roll going public */
+    var d=viewOf(s.rv);if(!d){s.screen='home';s.rv=null;return vHome()}
+    var N=d.frames.length,H=178,run=N*H-84,tOpen=N*95+260,fadeAt=Math.max(0,tOpen-280);
+    // one curve drives the coil, the stage and the film, so each frame is let out right at the coil's edge
+    function at(p){return Math.round(tOpen*Math.acos(1-2*Math.min(1,Math.max(0,p)))/Math.PI)}
+    var frames=d.frames.map(function(f,i){var inner,alt=esc(d.tag)+' '+(i+1)+'번째 컷';
+      if(f.k==='mine'||f.k==='ph'){inner='<img class="vw-img" src="'+f.src+'" alt="'+alt+(f.k==='mine'?', 내 컷':'')+'"'+(f.c?' style="'+imgFlat(f.c)+'"':'')+'>';
+        if(f.k==='mine')inner+='<span class="vw-me mono">내 컷</span>';
+        else inner+='<button class="vw-hrt'+(f.liked?' on':'')+'" data-a="heart" data-v="'+esc(f.pid)+'" aria-pressed="'+f.liked+'" aria-label="'+alt+', 마음에 든 사진"><span>'+svg(I.heart,17,1.6)+'</span></button>'+
+          '<button class="vw-who" data-a="user" data-v="'+esc(f.who)+'" data-f="'+esc(d.did+'|'+f.i)+'">'+pmark(f.who,24)+'<span>'+esc(f.who)+'</span></button>'}
+      else if(f.k==='hid')inner='<div class="vw-hid" style="background:'+f.glow+'">'+(f.haze?'<img class="fog" src="'+f.haze+'" alt="">':'')+'<i class="hatch"></i><span class="vw-hl mono">'+(f.haze?'현상 전 · 흐리게 보여요':'현상 전 · 색만 보여요')+'</span></div>';
+      else inner='<div class="vw-emp mono">빈 칸</div>';
+      return '<div class="vw-fr" style="top:'+(i*H)+'px;--dl:'+at(i*H/run)+'ms"><i class="vw-sp l"></i><i class="vw-sp r"></i>'+inner+'<span class="vw-no mono" aria-hidden="true">'+pad2(i+1)+'</span><i class="vw-shade"></i></div>'}).join('');
+    var m=d.met,hd='<div class="vw-hd"><h1>'+esc(d.title)+'</h1><p>'+esc(d.status)+'</p>'+
+      (m?'<div class="vw-met">'+pmark(m.nm,30)+'<span>'+esc(m.nm)+'님과 '+m.n+'번 같은 롤에 있었어요. 이 롤에도 있어요.</span></div>':'')+
+      (d.note?'<p class="vw-note'+(d.amb?' amb':'')+'">'+esc(d.note)+'</p>':'')+
+      (d.done&&s.likedOnce?'<p class="vw-note amb" role="status">마음에 든 사진은 나만 알아요. 올린 사람에게 알리지 않아요.</p>':'')+'</div>';
+    var coil='<div class="vw-coil">'+(d.cover?'<img class="vw-cv" src="'+d.cover+'" alt="" style="filter:'+(d.fog?FOG:'sepia(.3) brightness(.85)')+'">':'<i class="vw-cv none"></i>')+
+      '<i class="vw-sp l"></i><i class="vw-sp r"></i><i class="vw-gl"></i>'+(d.coil?'<span class="vw-cl mono">'+esc(d.coil)+'</span>':'')+'</div>';
+    var foot=d.join?'<div class="vw-foot"><p'+(d.join.last?' class="amb"':'')+'>'+esc(d.join.note)+'</p><button class="epri" data-a="openJoin" data-v="'+d.join.i+'">'+esc(d.join.label)+'</button></div>':'';
+    return '<div class="scr e2 vws">'+sbar()+
+      '<div class="vw-bar"><button class="ebtn" data-a="close" aria-label="닫기">'+svg(XX,22,1.5)+'</button><span class="vw-tag mono">'+esc(d.tag)+'</span><span class="vw-cnt mono">'+esc(d.count)+'</span></div>'+
+      '<div class="body noscroll">'+hd+'<div class="vw'+(s.coilOpen?' open':'')+'" data-n="'+N+'" style="--T:'+tOpen+'ms;--full:'+(N*H)+'px;--run:'+run+'px;--fade:'+fadeAt+'ms">'+
+        '<div class="vw-stage"><div class="vw-reveal">'+frames+'<i class="vw-curl"></i></div><i class="vw-tongue"></i>'+coil+'</div></div></div>'+foot+'</div>'}
+
+  /* putting a photo in: pick from the album (or the phone's gallery), see it in the film tone, location wiped */
+  function vJoin(){var o=OPEN[s.join];if(!o)return '';var last=o.filled===EXP-1,first=o.filled===0,src=pickSrc();
+    return '<button class="veil" data-a="closeJoin" aria-label="닫기"></button><div class="sheet jsheet" role="dialog" aria-modal="true" aria-label="'+esc(o.tag)+' 롤에 사진 넣기"><i class="grab"></i>'+
+      '<div class="js-hd"><span class="mono">'+esc(o.tag)+'</span><span>'+(last?'마지막 한 칸':leftTxt(o.hours))+'</span></div>'+
+      '<div class="js-pv">'+(src?'<img src="'+src+'" alt="고른 사진, 필름 톤 적용"><i class="js-vig"></i><span class="js-chips"><span>필름 톤</span><span>위치정보 지움</span></span>':'<span class="js-ph">아래에서 사진을 골라 주세요</span>')+'</div>'+
+      '<div class="js-al" role="group" aria-label="내 앨범">'+ALBUM.map(function(k,i){var on=s.pick===k;
+        return '<button class="js-a'+(on?' on':'')+'" data-a="pick" data-v="'+esc(k)+'" aria-pressed="'+on+'" aria-label="앨범 사진 '+(i+1)+'"><img src="'+IMG[k]+'" alt=""></button>'}).join('')+
+        '<label class="js-a up"><input type="file" accept="image/*" class="hid" data-file="pick" aria-label="갤러리에서 다른 사진 고르기">'+svg(I.plus,18,1.5)+'</label></div>'+
+      '<p class="js-note'+(first?' amb':'')+'">'+(first?'첫 사진이라 이 롤의 표지가 돼요. 롤 밖에서는 흐리게만 보여요.':'현상 전까지 다른 사람에게는 색만 보여요. 현상되면 참여한 사람끼리만 봐요.')+'</p>'+
+      '<button class="epri" data-a="confirmJoin"'+(src?'':' disabled')+'>'+(last?'넣고 바로 현상하기':'이 사진 넣기')+'</button></div>'}
+
+  /* 알림: pokes, meeting someone again, new mates, a roll developing. hearts are private, so they never notify */
   function nmb(nm){return '<button class="nmb" data-a="user" data-v="'+esc(nm)+'">'+esc(nm)+'</button>'}
-  function mateBtn(nm){var m=P(nm).mate;
-    if(m==='yes')return '<span class="mono st">메이트</span>';
-    if(m==='out')return '<button class="mini" disabled>신청 보냄</button>';
-    if(m==='in')return '<button class="mini pri" data-a="accept" data-v="'+esc(nm)+'">수락</button>';
-    return '<button class="mini pri" data-a="mateReq" data-v="'+esc(nm)+'">메이트 신청</button>'}
-  function thumb(n){var p=devRoll(n.k).ph[n.ph];if(!p)return '';
-    return '<button class="nthumb" data-a="photo" data-v="'+n.ph+'" data-k="'+esc(n.k)+'" aria-label="내 컷 보기"><img src="'+p.c.src+'" alt="" style="'+imgFlat(p.c)+'"></button>'}
-  function nrow(n){var left,txt,right='',at='<span class="mono">'+esc(n.at)+'</span>';
-    if(n.t==='poke'){var can=canPoke(n.who);
-      left='<span class="nic">'+pmark(n.who,40)+'<i class="bdg">'+svg(I.poke,11,1.7)+'</i></span>';txt=nmb(n.who)+'님이 나를 찔렀어요'+at;
-      right='<button class="mini'+(can?' pri':'')+'" data-a="poke" data-v="'+esc(n.who)+'"'+(can?'':' disabled')+'>'+(can?'나도 찌르기':'찔렀어요')+'</button>'}
-    else if(n.t==='meet'){left='<span class="duo">'+pmark('',28)+pmark(n.who,28)+'</span>';
-      txt=nmb(n.who)+'님과 <b>'+ord(n.n)+'</b> 같은 롤이에요<span class="mono">'+esc(n.roll)+' · '+esc(n.at)+'</span>';right=mateBtn(n.who)}
-    else if(n.t==='req'){left='<span class="nic">'+pmark(n.who,40)+'<i class="bdg">'+svg(I.add,11,1.7)+'</i></span>';txt=nmb(n.who)+'님이 메이트 신청을 보냈어요'+at;
-      var m=P(n.who).mate;right=m==='in'?'<button class="mini pri" data-a="accept" data-v="'+esc(n.who)+'">수락</button>':'<span class="mono st">'+(m==='yes'?'메이트':'')+'</span>'}
-    else if(n.t==='cmt'){left='<span class="nic">'+pmark(n.who,40)+'<i class="bdg">'+svg(I.cmt,11,1.7)+'</i></span>';txt=nmb(n.who)+'님이 내 컷에 댓글을 남겼어요<q>'+esc(n.text)+'</q>'+at;right=thumb(n)}
-    else if(n.t==='like'){left='<span class="nic">'+pmark(n.who,40)+'<i class="bdg">'+svg(I.heart,11,1.7)+'</i></span>';txt=nmb(n.who)+'님 외 '+n.n+'명이 내 컷을 좋아해요'+at;right=thumb(n)}
-    else{var D=devRoll(n.k);left='<span class="nroll">'+svg(I.roll,20,1.4)+'</span>';txt='<b>'+esc(n.roll)+'</b> 롤이 '+EXP+'컷을 채워 공개됐어요'+at;
-      right='<button class="nthumb" data-a="pub" data-v="'+esc(n.k)+'" aria-label="공개된 롤 보기"><img src="'+D.ph[0].c.src+'" alt="" style="'+imgFlat(D.ph[0].c)+'"></button>'}
+  function nrow(n){var at='<span class="mono">'+esc(n.at)+'</span>',left,txt,right='';
+    if(n.t==='poke'){left='<span class="nic">'+pmark(n.who,40)+'<i class="bdg">'+svg(I.poke,11,1.7)+'</i></span>';txt=nmb(n.who)+'님이 나를 찔렀어요<q>'+esc(n.roll)+' 롤의 내 사진을 보고</q>'+at;right=pokeBtn(n.who)}
+    else if(n.t==='meet'){left='<span class="duo">'+pmark('',28)+pmark(n.who,28)+'</span>';txt=nmb(n.who)+'님과 <b>'+ord(n.n)+'</b> 같은 롤이에요<span class="mono">'+esc(n.roll)+' · '+esc(n.at)+'</span>';right=pokeBtn(n.who)}
+    else if(n.t==='mate'){left='<span class="duo">'+pmark('',28)+pmark(n.who,28)+'</span>';txt=nmb(n.who)+'님과 서로 찔러 필름메이트가 됐어요'+at;right=pokeBtn(n.who)}
+    else{var c=devRoll(n.k).ph[0].c;left='<span class="nroll">'+svg(I.roll,20,1.4)+'</span>';txt='<b>'+esc(n.roll)+'</b> 롤이 '+(n.n>=EXP?EXP+'컷을 채워':n.n+'컷으로')+' 현상됐어요'+at;
+      right='<button class="nthumb" data-a="view" data-v="done:'+esc(n.k)+'" aria-label="'+esc(n.roll)+' 현상된 롤 보기"><img src="'+c.src+'" alt="" style="'+imgFlat(c)+'"></button>'}
     return '<div class="nrow">'+left+'<p class="nt">'+txt+'</p>'+right+'</div>'}
   function vNoti(){
     var g=[[0,'오늘'],[1,'이번 주']].map(function(x){var items=s.noti.filter(function(n){return (n.d||0)===x[0]});
       return items.length?'<div class="ngrp"><span class="lbl">'+x[1]+'</span>'+items.map(nrow).join('')+'</div>':''}).join('');
-    return '<div class="scr dark soc">'+sbar()+'<div class="body noscroll">'+nav('Notice')+'<div class="pad"><h1 class="home-title" style="margin-top:4px">알림</h1></div>'+
-      (g||'<div class="empty-note">아직 알림이 없어요</div>')+'</div></div>';
-  }
-  /* 1:1 chat with a mate */
+    return '<div class="scr e2">'+sbar()+ebar('NOTICE')+'<div class="body noscroll"><h1 class="e-title">알림</h1>'+(g||'<div class="empty-note">아직 알림이 없어요</div>')+'</div></div>'}
+
+  /* 1:1 chat with a mate. it opens on the photo that brought you together */
+  function compose(key,ph,val,act,label,aria){return '<div class="compose"><label class="hid" for="'+key+'-'+root.id+'">'+ph+'</label><input id="'+key+'-'+root.id+'" data-in="'+key+'" value="'+esc(val)+'" placeholder="'+ph+'" autocomplete="off" maxlength="200" enterkeyhint="send">'+
+    '<button class="send" data-a="'+act+'"'+(aria?' aria-label="'+aria+'"':'')+(val.trim()?'':' disabled')+'>'+label+'</button></div>'}
   function threadHtml(){var nm=s.chat,th=s.chats[nm]||[],lastDay=null;
     var rows=th.map(function(m,i){var day=m.day||0,sep='';if(day!==lastDay){sep='<div class="cday mono">'+(day===0?'오늘':md(day))+'</div>';lastDay=day}
       return sep+'<div class="msg'+(m.me?' me':'')+(i===th.length-1&&s.lastMsg?' new':'')+'"><p>'+esc(m.t)+'</p><span class="mono">'+esc(m.at)+'</span></div>'}).join('');
     if(s.typing===nm)rows+='<div class="msg typing" role="status" aria-label="'+esc(nm)+'님이 입력 중"><p><i></i><i></i><i></i></p></div>';
-    return rows||'<div class="empty-note">같은 롤에서 만난 사이예요. 먼저 인사해 볼까요?</div>'}
+    return rows||'<div class="empty-note">서로 찔러서 열린 대화예요. 먼저 인사해 볼까요?</div>'}
   function vChat(){
-    var nm=s.chat,th=s.chats[nm]||[],tags=sharedTags(nm);
-    var head='<div class="rd-nav"><button class="back" data-a="pop" aria-label="뒤로">'+svg(I.back,22,1.5)+'</button>'+
-      '<button class="chead" data-a="user" data-v="'+esc(nm)+'">'+pmark(nm,28)+'<span>'+esc(nm)+'</span></button><span class="lbl mono" style="width:40px;text-align:right">MATE</span></div>';
-    var intro='<div class="cintro">'+(tags.length?strip(tags[0],tagShots(tags[0],4),'01','height:64px;width:220px'):'')+
-      '<span>같은 롤 '+sharedN(nm)+'번'+(tags.length?' · '+tags.slice(0,3).map(esc).join(' '):'')+'</span></div>';
-    return '<div class="scr dark soc chat">'+sbar()+'<div class="body noscroll">'+head+intro+
-      '<div class="thread">'+threadHtml()+'</div></div>'+
-      compose('msg','메시지 보내기',s.draft,'send',svg(I.send,18,1.5),'보내기')+'</div>';
-  }
-  /* a person, opened from their mark: become mates, or poke them once a day */
+    var nm=s.chat,tags=sharedTags(nm),f=fromOf(nm),D=f?devRoll(f.id):null,p=D?D.ph[f.i]:null;
+    var head='<div class="vw-bar"><button class="ebtn" data-a="pop" aria-label="뒤로">'+svg(I.back,22,1.5)+'</button>'+
+      '<button class="chead" data-a="user" data-v="'+esc(nm)+'">'+pmark(nm,28)+'<span>'+esc(nm)+'</span></button><span class="vw-cnt mono">MATE</span></div>';
+    var intro='<div class="cintro">'+(p?'<span class="c-print"><img src="'+p.c.src+'" alt="'+esc(nm)+'님의 '+esc(D.tag)+' 사진" style="'+imgFlat(p.c)+'"><span class="mono">'+esc(D.tag)+' · NO. '+pad2(p.i+1)+'</span></span>'+
+      '<b class="c-why">이 사진에서 시작된 대화예요</b>':'')+'<span>같은 롤 '+sharedN(nm)+'번'+(tags.length?' · '+tags.slice(0,3).map(esc).join(' '):'')+'</span></div>';
+    return '<div class="scr e2 chat">'+sbar()+head+'<div class="body noscroll">'+intro+'<div class="thread">'+threadHtml()+'</div></div>'+
+      compose('msg','메시지 보내기',s.draft,'send',svg(I.send,18,1.5),'보내기')+'</div>'}
+
+  /* a person, opened from their mark: poke them once a day, but only after two or more rolls together */
   function vUser(){
-    var nm=s.user,p=P(nm),tags=sharedTags(nm),can=canPoke(nm),m=p.mate,pri;
-    if(m==='yes')pri='<button class="cta" data-a="chat" data-v="'+esc(nm)+'">'+svg(I.cmt,17,1.5)+'메시지</button>';
-    else if(m==='in')pri='<button class="cta" data-a="accept" data-v="'+esc(nm)+'">'+svg(I.add,17,1.5)+'수락하기</button>';
-    else if(m==='out')pri='<button class="cta" disabled>신청 보냄</button>';
-    else pri='<button class="cta" data-a="mateReq" data-v="'+esc(nm)+'">'+svg(I.add,17,1.5)+'메이트 신청</button>';
-    return '<button class="veil" data-a="closeUser" aria-label="닫기"></button><div class="sheet usheet" role="dialog" aria-label="'+esc(nm)+'">'+
-      '<i class="grab"></i><div class="uhead">'+pmark(nm,72)+'<h2>'+esc(nm)+'</h2><span class="mono">같은 롤 '+sharedN(nm)+'번'+(m==='yes'?' · 메이트':m==='in'?' · 메이트 신청 받음':'')+'</span></div>'+
+    var nm=s.user,p=P(nm),n=sharedN(nm),tags=sharedTags(nm),ok=n>=2,m=p.mate,pri,note,
+      f=s.ufrom,D=f?devRoll(f.id):null,ph=D?D.ph[f.i]:null,POKE=svg(I.poke,17,1.5);
+    if(m==='yes'){pri='<button class="epri" data-a="chat" data-v="'+esc(nm)+'">'+svg(I.cmt,17,1.5)+'대화하기</button>';note='서로 찔러서 필름메이트가 됐어요'}
+    else if(!ok){pri='<button class="epri" disabled>'+POKE+'찔러보기</button>';note='같은 롤에 두 번 이상 함께하면 찔러볼 수 있어요'}
+    else if(m==='in'){pri='<button class="epri" data-a="poke" data-v="'+esc(nm)+'">'+POKE+'나도 찌르기</button>';note=nm+'님이 먼저 찔렀어요. 나도 찌르면 바로 대화할 수 있어요'}
+    else if(m==='out'||!canPoke(nm)){pri='<button class="epri" disabled>'+POKE+'찔렀어요</button>';note=nm+'님도 찌르면 대화가 열려요 · 찌르기는 하루 한 번'}
+    else{pri='<button class="epri" data-a="poke" data-v="'+esc(nm)+'">'+POKE+'찔러보기</button>';note='찌르기는 한 사람에게 하루 한 번 · 서로 찌르면 대화가 열려요'}
+    return '<button class="veil" data-a="closeUser" aria-label="닫기"></button><div class="sheet usheet" role="dialog" aria-modal="true" aria-label="'+esc(nm)+'">'+
+      '<i class="grab"></i><div class="uhead">'+pmark(nm,72)+'<h2>'+esc(nm)+'</h2><span class="mono">같은 롤 '+n+'번'+(m==='yes'?' · 메이트':m==='in'?' · 나를 찔렀어요':'')+'</span></div>'+
       (tags.length?'<div class="urolls">'+tags.slice(0,3).map(function(t,i){return strip(t,tagShots(t,3),pad2(i+1),'',null,'<span>'+esc(t)+'</span><span></span>')}).join('')+'</div>':'')+
-      '<div class="ubtns">'+pri+'<button class="sec" data-a="poke" data-v="'+esc(nm)+'"'+(can?'':' disabled')+'>'+svg(I.poke,17,1.5)+(can?'찌르기':'오늘 찔렀어요')+'</button></div>'+
-      '<p class="unote">'+(can?'찌르기는 하루에 한 번':'내일 다시 찌를 수 있어요')+'</p></div>';
-  }
+      (ph&&ok&&m!=='yes'?'<div class="u-from"><img src="'+ph.c.src+'" alt="" style="'+imgFlat(ph.c)+'"><span>'+esc(D.tag)+' · NO. '+pad2(ph.i+1)+'<small>찌르면 이 사진을 보고 찔렀다고 함께 알려요</small></span></div>':'')+
+      '<div class="ubtns">'+pri+'</div><p class="unote">'+esc(note)+'</p></div>'}
 
   var prev={};
   function render(){
@@ -1321,20 +1513,20 @@ function App(root,start,PHASE){
     var ae=document.activeElement,fa=null,fv=null,fi=null;
     if(ae&&ae!==root&&root.contains(ae)&&ae.getAttribute){fa=ae.getAttribute('data-a');fv=ae.getAttribute('data-v');fi=ae.getAttribute('data-in')}
     if(s.focusIn){fi=s.focusIn;s.focusIn=null}
-    var enterScr=s.screen!==prev.screen||s.tab!==prev.tab||(s.screen==='chat'&&s.chat!==prev.chat)||(s.screen==='photo'&&(s.ph!==prev.ph||s.pubk!==prev.pubk)),
-      enterSheet=(s.sheet&&!prev.sheet)||(s.user&&s.user!==prev.user);
-    if(enterScr)s.playDev=true;
+    var enterScr=s.screen!==prev.screen||s.tab!==prev.tab||(s.screen==='chat'&&s.chat!==prev.chat)||(s.screen==='roll'&&s.rv!==prev.rv),
+      enterSheet=(s.sheet&&!prev.sheet)||(s.user&&s.user!==prev.user)||(s.join!=null&&s.join!==prev.join);
     // the same screen redrawing keeps its scroll
-    var keepY=null,keepX={};
-    if(!enterScr){var ob=root.querySelector('.body');if(ob)keepY=ob.scrollTop;[].forEach.call(root.querySelectorAll('[data-sx]'),function(e){keepX[e.getAttribute('data-sx')]=e.scrollLeft})}
+    var keepY=null;
+    if(!enterScr){var ob=root.querySelector('.body');if(ob)keepY=ob.scrollTop}
     var h='';
-    root.classList.toggle('dk',s.screen==='roll'||s.screen==='wind');
+    root.classList.toggle('dk',['login','ob1','ob2','ob3'].indexOf(s.screen)<0);
     if(s.screen==='login')h=vLogin();
     else if(s.screen==='ob1')h=vOb1();else if(s.screen==='ob2')h=vOb2();else if(s.screen==='ob3')h=vOb3();
     else if(s.screen==='wind')h=vWind();else if(s.screen==='roll')h=vRoll();
-    else if(s.screen==='pub')h=vPub();else if(s.screen==='photo')h=vPhoto();else if(s.screen==='noti')h=vNoti();else if(s.screen==='chat')h=vChat();
+    else if(s.screen==='noti')h=vNoti();else if(s.screen==='chat')h=vChat();
     else h=vHome();
     if(s.sheet)h+=vSheet();
+    if(s.join!=null&&s.screen==='home')h+=vJoin();
     if(s.user)h+=vUser();
     root.innerHTML=h;
     var sc=root.querySelector('.scr'),sk=slideKey(),gk=GROUND[sk];
@@ -1345,22 +1537,24 @@ function App(root,start,PHASE){
     if(nb){if(s.restoreY!=null)nb.scrollTop=s.restoreY;else if(keepY!=null)nb.scrollTop=keepY;
       if(s.toBottom||(enterScr&&s.screen==='chat'))nb.scrollTop=nb.scrollHeight}
     s.restoreY=null;s.toBottom=false;
-    for(var kx in keepX){var ex=root.querySelector('[data-sx="'+kx+'"]');if(ex)ex.scrollLeft=keepX[kx]}
     if(s.toast)root.insertAdjacentHTML('beforeend',vToast());
-    prev={screen:s.screen,tab:s.tab,sheet:s.sheet,user:s.user,chat:s.chat,ph:s.ph,pubk:s.pubk};
+    prev={screen:s.screen,tab:s.tab,sheet:s.sheet,user:s.user,chat:s.chat,rv:s.rv,join:s.join};
     try{
       if(fi){var ip=root.querySelector('[data-in="'+fi+'"]');if(ip){ip.focus({preventScroll:true});var L=ip.value.length;ip.setSelectionRange(L,L)}}
       else if(fa){var tg=root.querySelector('[data-a="'+fa+'"]'+(fv!=null?'[data-v="'+fv+'"]':''));if(tg&&!tg.disabled)tg.focus({preventScroll:true})}
     }catch(err){}
     clearTimeout(loop);clearInterval(loop);
     if(gk&&!RM&&!(s.screen==='login'&&s.sheet))slideLoop(sk);
-    s.lastCut=s.lastKw=s.lastAdd=s.lastLike=s.lastCm=null;s.lastMsg=false;s.playDev=false;
+    if(s.screen==='roll'&&!s.coilOpen)unroll();
+    s.lastCut=s.lastKw=null;s.lastMsg=false;
   }
-  // replay the develop on 08 without rebuilding the screen (keeps focus and scroll)
-  root._replay=function(){
-    if(s.screen!=='home'||s.tab!=='mine')return;
-    s.playDev=true;render();
-  };
+  // the film rolls out of its coil a moment after the roll opens
+  function unroll(){clearTimeout(coilT);
+    if(RM){var v=root.querySelector('.vw');if(v)v.classList.add('open');s.coilOpen=true;return}
+    coilT=setTimeout(function(){var w=root.querySelector('.vw');if(w){w.classList.remove('closing');w.classList.add('open')}s.coilOpen=true},90)}
+  // replay the unrolling when a board phone scrolls back into view
+  root._replay=function(){if(s.screen!=='roll'||s.user)return;var v=root.querySelector('.vw');if(!v)return;
+    v.classList.add('snap');v.classList.remove('open');void v.offsetWidth;v.classList.remove('snap');s.coilOpen=false;unroll()};
 
   root.addEventListener('click',function(e){
     var t=e.target.closest('[data-a]');if(!t||!root.contains(t)||t.disabled)return;
@@ -1371,46 +1565,48 @@ function App(root,start,PHASE){
     else if(a==='toggleAll'){var all=TERMS.every(function(x){return s.agree[x.key]});TERMS.forEach(function(x){s.agree[x.key]=!all});render()}
     else if(a==='agree')set({sheet:false,screen:'ob1'});
     else if(a==='back')set({screen:{ob1:'login',ob2:'ob1',ob3:'ob2'}[s.screen]||'login'});
-    else if(a==='avatar')set({avatar:+v,photo:''});
+    else if(a==='avatar')set({avatar:+v});
     else if(a==='go')set({screen:v});
     else if(a==='kw'){var i=s.kws.indexOf(v);if(i>=0)s.kws.splice(i,1);else if(s.kws.length<3){s.kws.push(v);s.lastKw=v}render()}
     else if(a==='samples'){s.kws.forEach(function(k){if(!s.cuts[k])s.cuts[k]=IMG[k]});s.lastCut='*';render()}
     else if(a==='load'){clearTimeout(timer);set({screen:'wind'});timer=setTimeout(function(){
       // joining these rolls: anyone you have now shared two or more rolls with gets a notice
       var ms=[];rolls().forEach(function(r,j){ms=ms.concat(meetsAt(j))});pushMeets(ms,'방금');
-      set({screen:'home',tab:'home'});if(ms.length)setTimeout(function(){toastMeets(ms)},700)},3400)}
-    else if(a==='tab'){if(v==='mine')s.newDev=false;s.hist=[];set({tab:v,screen:'home'});var b=root.querySelector('.body');if(b)b.scrollTop=0}
-    else if(a==='cat')set({cat:v});
-    else if(a==='roll')go({screen:'roll',roll:+v,open:null});
-    else if(a==='openRoll')go({screen:'roll',open:+v});
+      s.guide=true;set({screen:'home',tab:'home'});if(ms.length)setTimeout(function(){toastMeets(ms)},700)},3400)}
+    else if(a==='tab'){if(v==='mine')s.newDev=false;s.hist=[];s.join=null;s.search=false;set({tab:v,screen:'home'});var b=root.querySelector('.body');if(b)b.scrollTop=0}
+    else if(a==='view'){var c=v.indexOf(':'),k=v.slice(0,c),id=v.slice(c+1);go({screen:'roll',rv:k==='open'||k==='lock'?{k:k,i:+id}:{k:k,id:id}})}
+    else if(a==='close')closeRoll();
     else if(a==='pop')pop();
-    else if(a==='replay')root._replay();
+    else if(a==='join')set({join:+v,pick:null});
+    else if(a==='openJoin'){s.hist=[];set({screen:'home',tab:'home',rv:null,user:null,join:+v,pick:null})}
+    else if(a==='pick')set({pick:v});
+    else if(a==='closeJoin')set({join:null,pick:null});
+    else if(a==='confirmJoin')confirmJoin();
+    else if(a==='guideOff')set({guide:false});
+    else if(a==='search'){s.search=!s.search;if(s.search)s.focusIn='q';render()}
+    else if(a==='heart'){s.liked[v]=!s.liked[v];s.likedOnce=true;render()}
     else if(a==='noti'){s.notiNew=false;go({screen:'noti'})}
-    else if(a==='pub')go({screen:'pub',pubk:v||s.devs[0]});
-    else if(a==='photo'){var pk=t.getAttribute('data-k')||s.pubk;s.cdraft='';go({screen:'photo',pubk:pk,ph:+v})}
-    else if(a==='like'){var lp=devRoll(s.pubk).ph[+v];if(lp){s.liked[lp.id]=!s.liked[lp.id];s.lastLike=lp.id;render()}}
-    else if(a==='sendCmt')sendCmt();
-    else if(a==='user'){if(v)set({user:v})}
-    else if(a==='closeUser')set({user:null});
+    else if(a==='user'){if(v){var fr=t.getAttribute('data-f'),pf=fr?fr.split('|'):null;set({user:v,ufrom:pf?{id:pf[0],i:+pf[1]}:null})}}
+    else if(a==='closeUser')set({user:null,ufrom:null});
     else if(a==='poke')poke(v);
-    else if(a==='mateReq'){P(v).mate='out';render();toast(v+'님에게 메이트 신청을 보냈어요','수락하면 1:1 대화를 할 수 있어요',v)}
-    else if(a==='accept'){P(v).mate='yes';if(!s.chats[v])s.chats[v]=[];render();toast(v+'님과 필름메이트가 됐어요','필름메이트에서 대화를 시작해 보세요',v)}
-    else if(a==='decline'||a==='cancelReq'){P(v).mate='';render()}
     else if(a==='chat'){s.unread[v]=0;if(s.screen==='chat'&&s.chat===v){set({user:null});return}s.draft='';go({screen:'chat',chat:v})}
     else if(a==='send')sendMsg();
   });
   root.addEventListener('keydown',function(e){
     var t=e.target;if(!t.getAttribute)return;
     // Korean input: Enter while a syllable is still composing only commits it
-    if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){var di=t.getAttribute('data-in');
-      if(di==='msg'){e.preventDefault();sendMsg();return}if(di==='cmt'){e.preventDefault();sendCmt();return}}
+    if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&t.getAttribute('data-in')==='msg'){e.preventDefault();sendMsg();return}
     if((e.key==='Enter'||e.key===' ')&&t.getAttribute('role')==='button'&&t.hasAttribute('data-a')){e.preventDefault();t.click();return}
-    if(e.key==='Escape'){if(s.user)set({user:null});else if(s.sheet)set({sheet:false})}
+    if(e.key==='Escape'){if(s.user)set({user:null,ufrom:null});else if(s.join!=null)set({join:null,pick:null});else if(s.sheet)set({sheet:false})}
   });
   root.addEventListener('input',function(e){
     var di=e.target.getAttribute('data-in');
-    if(di==='msg'||di==='cmt'){var val=e.target.value;if(di==='msg')s.draft=val;else s.cdraft=val;
-      var b=root.querySelector('[data-a="'+(di==='msg'?'send':'sendCmt')+'"]');if(b)b.disabled=!val.trim();return}
+    if(di==='msg'){s.draft=e.target.value;var b=root.querySelector('[data-a="send"]');if(b)b.disabled=!s.draft.trim();return}
+    // 내 필름 search filters in place, so typing (and Korean composition) is never interrupted by a redraw
+    if(di==='q'){var q=e.target.value.trim().replace(/^#/,'').toLowerCase(),any=false;
+      [].forEach.call(root.querySelectorAll('.ef'),function(x){var hit=!q||x.getAttribute('data-q').toLowerCase().indexOf(q)>=0;x.hidden=!hit;if(hit)any=true});
+      [].forEach.call(root.querySelectorAll('.efs'),function(x){x.hidden=!x.querySelector('.ef:not([hidden])')});
+      var none=root.querySelector('.ef-none');if(none)none.hidden=any;return}
     if(di!=='nick')return;
     var v2=Array.from(e.target.value).slice(0,10).join('');if(v2!==e.target.value)e.target.value=v2;s.nick=v2;
     var len=Array.from(v2).length,ok=len>=2&&len<=10,c=root.querySelector('[data-count]'),bt=root.querySelector('[data-cta]'),ed=root.querySelector('[data-edge]');
@@ -1420,23 +1616,17 @@ function App(root,start,PHASE){
   root.addEventListener('change',function(e){
     var f=e.target.getAttribute('data-file');if(!f)return;var file=e.target.files&&e.target.files[0];if(!file)return;
     var u=URL.createObjectURL(file);
-    if(f==='profile')set({photo:u});
-    else if(f==='cut'){var k=e.target.getAttribute('data-k');s.cuts[k]=u;s.lastCut=k;render()}
-    else if(f==='roll'){var r=rolls()[s.roll];if(r&&r.filled<EXP){(s.added[r.k]=s.added[r.k]||[]).push(u);s.lastAdd=u;
-      if(r.filled+1>=EXP){s.devs=[r.k].concat(s.devs.filter(function(x){return x!==r.k}));s.playDev=true;s.newDev=true;s.noti.unshift({t:'dev',roll:r.tag,k:r.k,at:'방금',d:0});s.notiNew=true}render()}}
-    else if(f==='join'){var oi=s.open;if(oi==null)return;
-      // joining an open roll: it becomes yours, and anyone you meet again on it is noticed
-      s.joined.push({i:oi,first:u});var j=rolls().length-1,ms=meetsAt(j);pushMeets(ms,'방금');
-      set({open:null,roll:j});if(ms.length)toastMeets(ms);else toast(OPEN[oi].tag+' 롤에 참여했어요',EXP+'컷이 차면 함께 공개돼요')}
+    if(f==='cut'){var k=e.target.getAttribute('data-k');s.cuts[k]=u;s.lastCut=k;render()}
+    else if(f==='pick')set({pick:u});
   });
   render();
 }
 
 /* ---------- board ---------- */
-var FRAMES=[['login','로그인','Start here'],['terms','약관 동의','Bottom sheet'],['ob1','닉네임 · 프로필','Onboarding 1'],['ob2','취향 키워드','Onboarding 2'],
-  ['ob3','롤별 첫 컷','Onboarding 3'],['home','홈','Main'],['roll','롤 상세','Tap a roll'],['mine','내 필름','Public at 10'],
-  ['pub','공개된 롤','Who took it'],['photo','사진 · 댓글','Likes & comments'],['user','사람','Mate · Poke'],['noti','알림','Notifications'],
-  ['mates','필름메이트','Mates tab'],['chat','1:1 대화','Chat']];
+var FRAMES=[['login','로그인','Start here'],['terms','약관 동의','공개 범위 안내'],['ob1','닉네임 · 마크','Onboarding 1'],['ob2','취향 키워드','Onboarding 2'],
+  ['ob3','롤별 첫 컷','Onboarding 3'],['home','홈','사진 카드'],['roll','롤 보기','필름이 풀려요'],['join','한 장 넣기','마지막 칸'],
+  ['shut','다 찬 롤','참여 안 한 롤'],['mine','내 필름','현상된 롤'],['pub','현상된 롤','참여한 사람끼리'],['user','사람','찔러보기'],
+  ['noti','알림','Notifications'],['mates','필름메이트','서로 찌르기'],['chat','1:1 대화','Chat']];
 var board=document.getElementById('board');
 FRAMES.forEach(function(f,i){
   var fig=document.createElement('figure');fig.className='item';fig.style.margin='0';
@@ -1444,8 +1634,8 @@ FRAMES.forEach(function(f,i){
   board.appendChild(fig);
   var app=fig.querySelector('.app');
   App(app,f[0],i*900);
-  // replay the develop on 08 each time it scrolls into view
-  if(f[0]==='mine'&&window.IntersectionObserver){var seen=false;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;app._replay()}else if(!e.isIntersecting)seen=false})},{threshold:.5}).observe(fig)}
+  // replay the film unrolling each time a roll phone scrolls into view
+  if(['roll','shut','pub'].indexOf(f[0])>=0&&window.IntersectionObserver){var seen=false;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;app._replay()}else if(!e.isIntersecting)seen=false})},{threshold:.5}).observe(fig)}
 });
 function fit(){document.querySelectorAll('.phone').forEach(function(p){p.firstChild.style.setProperty('--s',p.clientWidth/390)})}
 fit();
